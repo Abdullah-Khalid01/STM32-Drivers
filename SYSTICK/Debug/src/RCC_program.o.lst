@@ -1,0 +1,324 @@
+   1              		.cpu cortex-m3
+   2              		.eabi_attribute 20, 1
+   3              		.eabi_attribute 21, 1
+   4              		.eabi_attribute 23, 3
+   5              		.eabi_attribute 24, 1
+   6              		.eabi_attribute 25, 1
+   7              		.eabi_attribute 26, 1
+   8              		.eabi_attribute 30, 1
+   9              		.eabi_attribute 34, 1
+  10              		.eabi_attribute 18, 4
+  11              		.file	"RCC_program.c"
+  12              		.text
+  13              	.Ltext0:
+  14              		.cfi_sections	.debug_frame
+  15              		.section	.text.RCC_voidInitSysClock,"ax",%progbits
+  16              		.align	1
+  17              		.global	RCC_voidInitSysClock
+  18              		.syntax unified
+  19              		.thumb
+  20              		.thumb_func
+  21              		.fpu softvfp
+  23              	RCC_voidInitSysClock:
+  24              	.LFB0:
+  25              		.file 1 "../src/RCC_program.c"
+   1:../src/RCC_program.c **** /************************************************/
+   2:../src/RCC_program.c **** /* Author : Abdullah Khalid                    */
+   3:../src/RCC_program.c **** /* Version: V01                               */
+   4:../src/RCC_program.c **** /* Date   : 19 FEB 2022                      */       
+   5:../src/RCC_program.c **** /********************************************/
+   6:../src/RCC_program.c **** #include "STD_TYPES.h"
+   7:../src/RCC_program.c **** #include "BIT_MATH.h"
+   8:../src/RCC_program.c **** 
+   9:../src/RCC_program.c **** #include "RCC_interface.h"
+  10:../src/RCC_program.c **** #include "RCC_private.h"
+  11:../src/RCC_program.c **** #include "RCC_config.h"
+  12:../src/RCC_program.c **** 
+  13:../src/RCC_program.c **** 
+  14:../src/RCC_program.c **** void RCC_voidInitSysClock(void)
+  15:../src/RCC_program.c **** {
+  26              		.loc 1 15 0
+  27              		.cfi_startproc
+  28              		@ args = 0, pretend = 0, frame = 0
+  29              		@ frame_needed = 0, uses_anonymous_args = 0
+  30              		@ link register save eliminated.
+  16:../src/RCC_program.c **** 	#if 	RCC_CLOCK_TYPE == RCC_HSE_CRYSTAL
+  17:../src/RCC_program.c **** 	
+  18:../src/RCC_program.c **** 	RCC_CR   = 0x00010000;	/* Enable Crystal HSE WITHOUT BYPASS */
+  31              		.loc 1 18 0
+  32 0000 034B     		ldr	r3, .L2
+  33 0002 4FF48032 		mov	r2, #65536
+  34 0006 1A60     		str	r2, [r3]
+  19:../src/RCC_program.c **** 	RCC_CFGR = 0x00000001;
+  35              		.loc 1 19 0
+  36 0008 0433     		adds	r3, r3, #4
+  37 000a 0122     		movs	r2, #1
+  38 000c 1A60     		str	r2, [r3]
+  20:../src/RCC_program.c **** 	
+  21:../src/RCC_program.c **** 	#elif 	RCC_CLOCK_TYPE == RCC_HSE_RC
+  22:../src/RCC_program.c **** 	
+  23:../src/RCC_program.c **** 	RCC_CR   = 0x00050000;	/* Enable RC HSE WITH BYPASS */
+  24:../src/RCC_program.c **** 	RCC_CFGR = 0x00000001;
+  25:../src/RCC_program.c **** 	
+  26:../src/RCC_program.c **** 	#elif 	RCC_CLOCK_TYPE == RCC_HSI
+  27:../src/RCC_program.c **** 	
+  28:../src/RCC_program.c **** 	RCC_CR  = 0x00000081;	/* Enable HSI + Trimming =0 */
+  29:../src/RCC_program.c **** 	RCC_CFGR= 0x00000000;
+  30:../src/RCC_program.c **** 	
+  31:../src/RCC_program.c **** 	#elif 	RCC_CLOCK_TYPE == RCC_PLL
+  32:../src/RCC_program.c **** 		
+  33:../src/RCC_program.c **** 		RCC_CR = 0x01000000;
+  34:../src/RCC_program.c **** 		#if RCC_PLL_INPUT == RCC_PLL_IN_HSI_DIV_2
+  35:../src/RCC_program.c **** 		RCC_CFGR = 0x00000002;
+  36:../src/RCC_program.c **** 		#elif RCC_PLL_INPUT == RCC_PLL_IN_HSE_DIV_2
+  37:../src/RCC_program.c **** 		RCC_CFGR = 0x00030002;
+  38:../src/RCC_program.c **** 		
+  39:../src/RCC_program.c **** 		#elif RCC_PLL_INPUT == RCC_PLL_IN_HSE
+  40:../src/RCC_program.c **** 		RCC_CFGR = 0x00010002;
+  41:../src/RCC_program.c **** 		
+  42:../src/RCC_program.c **** 		#endif
+  43:../src/RCC_program.c **** 		
+  44:../src/RCC_program.c **** 		#if RCC_PLL_MUL_VAL == 2
+  45:../src/RCC_program.c **** 		RCC__CFGR |= 0x00000000;
+  46:../src/RCC_program.c **** 		#elif RCC_PLL_MUL_VAL == 3
+  47:../src/RCC_program.c **** 		RCC__CFGR |= 0x00040000;
+  48:../src/RCC_program.c **** 		#elif RCC_PLL_MUL_VAL == 4
+  49:../src/RCC_program.c **** 		RCC__CFGR |= 0x00080000;
+  50:../src/RCC_program.c **** 		#elif RCC_PLL_MUL_VAL == 5
+  51:../src/RCC_program.c **** 		RCC__CFGR |= 0x000C0000;
+  52:../src/RCC_program.c **** 		#elif RCC_PLL_MUL_VAL == 6
+  53:../src/RCC_program.c **** 		RCC__CFGR |= 0x00100000;
+  54:../src/RCC_program.c **** 		#elif RCC_PLL_MUL_VAL == 7
+  55:../src/RCC_program.c **** 		RCC__CFGR |= 0x00140000;
+  56:../src/RCC_program.c **** 		#elif RCC_PLL_MUL_VAL == 8
+  57:../src/RCC_program.c **** 		RCC__CFGR |= 0x00180000;
+  58:../src/RCC_program.c **** 		#elif RCC_PLL_MUL_VAL == 9
+  59:../src/RCC_program.c **** 		RCC__CFGR |= 0x001C0000;
+  60:../src/RCC_program.c **** 		#elif RCC_PLL_MUL_VAL == 10
+  61:../src/RCC_program.c **** 		RCC__CFGR |= 0x00200000;
+  62:../src/RCC_program.c **** 		#elif RCC_PLL_MUL_VAL == 11
+  63:../src/RCC_program.c **** 		RCC__CFGR |= 0x00240000;
+  64:../src/RCC_program.c **** 		#elif RCC_PLL_MUL_VAL == 12
+  65:../src/RCC_program.c **** 		RCC__CFGR |= 0x00280000;
+  66:../src/RCC_program.c **** 		#elif RCC_PLL_MUL_VAL == 13
+  67:../src/RCC_program.c **** 		RCC__CFGR |= 0x002C0000;
+  68:../src/RCC_program.c **** 		#elif RCC_PLL_MUL_VAL == 14
+  69:../src/RCC_program.c **** 		RCC__CFGR |= 0x00300000;
+  70:../src/RCC_program.c **** 		#elif RCC_PLL_MUL_VAL == 15
+  71:../src/RCC_program.c **** 		RCC__CFGR |= 0x00340000;
+  72:../src/RCC_program.c **** 		#elif RCC_PLL_MUL_VAL == 16
+  73:../src/RCC_program.c **** 		RCC__CFGR |= 0x00380000;
+  74:../src/RCC_program.c **** 		#endif
+  75:../src/RCC_program.c **** 		
+  76:../src/RCC_program.c **** 	#else 
+  77:../src/RCC_program.c **** 		#error("You chosed Wrong Clock type")
+  78:../src/RCC_program.c **** 	#endif
+  79:../src/RCC_program.c **** 	
+  80:../src/RCC_program.c **** }
+  39              		.loc 1 80 0
+  40 000e 7047     		bx	lr
+  41              	.L3:
+  42              		.align	2
+  43              	.L2:
+  44 0010 00100240 		.word	1073876992
+  45              		.cfi_endproc
+  46              	.LFE0:
+  48              		.section	.text.RCC_voidEnableClock,"ax",%progbits
+  49              		.align	1
+  50              		.global	RCC_voidEnableClock
+  51              		.syntax unified
+  52              		.thumb
+  53              		.thumb_func
+  54              		.fpu softvfp
+  56              	RCC_voidEnableClock:
+  57              	.LFB1:
+  81:../src/RCC_program.c **** 
+  82:../src/RCC_program.c **** 
+  83:../src/RCC_program.c **** void RCC_voidEnableClock(uint8 Copy_uint8BusId, uint8 Copy_uint8PerId)
+  84:../src/RCC_program.c **** {
+  58              		.loc 1 84 0
+  59              		.cfi_startproc
+  60              		@ args = 0, pretend = 0, frame = 0
+  61              		@ frame_needed = 0, uses_anonymous_args = 0
+  62              		@ link register save eliminated.
+  63              	.LVL0:
+  85:../src/RCC_program.c **** 	if(Copy_uint8PerId <=31)
+  64              		.loc 1 85 0
+  65 0000 1F29     		cmp	r1, #31
+  66 0002 1CD8     		bhi	.L4
+  86:../src/RCC_program.c **** 	{
+  87:../src/RCC_program.c **** 		switch (Copy_uint8BusId)
+  67              		.loc 1 87 0
+  68 0004 0128     		cmp	r0, #1
+  69 0006 0BD0     		beq	.L6
+  70 0008 10B1     		cbz	r0, .L7
+  71 000a 0228     		cmp	r0, #2
+  72 000c 10D0     		beq	.L8
+  73 000e 7047     		bx	lr
+  74              	.L7:
+  88:../src/RCC_program.c **** 		{
+  89:../src/RCC_program.c **** 			case RCC_AHB 	: SET_BIT(RCC_AHBENR,Copy_uint8PerId) ;	break;
+  75              		.loc 1 89 0
+  76 0010 0123     		movs	r3, #1
+  77 0012 03FA01F1 		lsl	r1, r3, r1
+  78              	.LVL1:
+  79 0016 0A4A     		ldr	r2, .L9
+  80 0018 1368     		ldr	r3, [r2]
+  81 001a 0B43     		orrs	r3, r3, r1
+  82 001c 1360     		str	r3, [r2]
+  83 001e 7047     		bx	lr
+  84              	.LVL2:
+  85              	.L6:
+  90:../src/RCC_program.c **** 			case RCC_APB1	: SET_BIT(RCC_APB1ENR,Copy_uint8PerId);	break;
+  86              		.loc 1 90 0
+  87 0020 0123     		movs	r3, #1
+  88 0022 03FA01F1 		lsl	r1, r3, r1
+  89              	.LVL3:
+  90 0026 074A     		ldr	r2, .L9+4
+  91 0028 1368     		ldr	r3, [r2]
+  92 002a 0B43     		orrs	r3, r3, r1
+  93 002c 1360     		str	r3, [r2]
+  94 002e 7047     		bx	lr
+  95              	.LVL4:
+  96              	.L8:
+  91:../src/RCC_program.c **** 			case RCC_APB2	: SET_BIT(RCC_APB2ENR,Copy_uint8PerId); break;
+  97              		.loc 1 91 0
+  98 0030 0123     		movs	r3, #1
+  99 0032 03FA01F1 		lsl	r1, r3, r1
+ 100              	.LVL5:
+ 101 0036 044A     		ldr	r2, .L9+8
+ 102 0038 1368     		ldr	r3, [r2]
+ 103 003a 0B43     		orrs	r3, r3, r1
+ 104 003c 1360     		str	r3, [r2]
+ 105              	.L4:
+  92:../src/RCC_program.c **** 			//default			: /* Return Error */ 					break;
+  93:../src/RCC_program.c **** 		}
+  94:../src/RCC_program.c **** 		
+  95:../src/RCC_program.c **** 	}
+  96:../src/RCC_program.c **** 	else
+  97:../src/RCC_program.c **** 	{
+  98:../src/RCC_program.c **** 		/* Return Error */
+  99:../src/RCC_program.c **** 	}
+ 100:../src/RCC_program.c **** 	
+ 101:../src/RCC_program.c **** 	
+ 102:../src/RCC_program.c **** 	
+ 103:../src/RCC_program.c **** }
+ 106              		.loc 1 103 0
+ 107 003e 7047     		bx	lr
+ 108              	.L10:
+ 109              		.align	2
+ 110              	.L9:
+ 111 0040 14100240 		.word	1073877012
+ 112 0044 1C100240 		.word	1073877020
+ 113 0048 18100240 		.word	1073877016
+ 114              		.cfi_endproc
+ 115              	.LFE1:
+ 117              		.section	.text.RCC_voidDisableClock,"ax",%progbits
+ 118              		.align	1
+ 119              		.global	RCC_voidDisableClock
+ 120              		.syntax unified
+ 121              		.thumb
+ 122              		.thumb_func
+ 123              		.fpu softvfp
+ 125              	RCC_voidDisableClock:
+ 126              	.LFB2:
+ 104:../src/RCC_program.c **** 
+ 105:../src/RCC_program.c **** void RCC_voidDisableClock(uint8 Copy_uint8BusId, uint8 Copy_uint8PerId)
+ 106:../src/RCC_program.c **** {
+ 127              		.loc 1 106 0
+ 128              		.cfi_startproc
+ 129              		@ args = 0, pretend = 0, frame = 0
+ 130              		@ frame_needed = 0, uses_anonymous_args = 0
+ 131              		@ link register save eliminated.
+ 132              	.LVL6:
+ 107:../src/RCC_program.c **** 	if(Copy_uint8PerId <=31)
+ 133              		.loc 1 107 0
+ 134 0000 1F29     		cmp	r1, #31
+ 135 0002 1FD8     		bhi	.L11
+ 108:../src/RCC_program.c **** 	{
+ 109:../src/RCC_program.c **** 		switch (Copy_uint8BusId)
+ 136              		.loc 1 109 0
+ 137 0004 0128     		cmp	r0, #1
+ 138 0006 0CD0     		beq	.L13
+ 139 0008 10B1     		cbz	r0, .L14
+ 140 000a 0228     		cmp	r0, #2
+ 141 000c 12D0     		beq	.L15
+ 142 000e 7047     		bx	lr
+ 143              	.L14:
+ 110:../src/RCC_program.c **** 		{
+ 111:../src/RCC_program.c **** 			case RCC_AHB 	: CLR_BIT(RCC_AHBENR,Copy_uint8PerId) ;	break;
+ 144              		.loc 1 111 0
+ 145 0010 0123     		movs	r3, #1
+ 146 0012 03FA01F1 		lsl	r1, r3, r1
+ 147              	.LVL7:
+ 148 0016 0C4A     		ldr	r2, .L16
+ 149 0018 1368     		ldr	r3, [r2]
+ 150 001a 23EA0103 		bic	r3, r3, r1
+ 151 001e 1360     		str	r3, [r2]
+ 152 0020 7047     		bx	lr
+ 153              	.LVL8:
+ 154              	.L13:
+ 112:../src/RCC_program.c **** 			case RCC_APB1	: CLR_BIT(RCC_APB1ENR,Copy_uint8PerId);	break;
+ 155              		.loc 1 112 0
+ 156 0022 0123     		movs	r3, #1
+ 157 0024 03FA01F1 		lsl	r1, r3, r1
+ 158              	.LVL9:
+ 159 0028 084A     		ldr	r2, .L16+4
+ 160 002a 1368     		ldr	r3, [r2]
+ 161 002c 23EA0103 		bic	r3, r3, r1
+ 162 0030 1360     		str	r3, [r2]
+ 163 0032 7047     		bx	lr
+ 164              	.LVL10:
+ 165              	.L15:
+ 113:../src/RCC_program.c **** 			case RCC_APB2	: CLR_BIT(RCC_APB2ENR,Copy_uint8PerId); break;
+ 166              		.loc 1 113 0
+ 167 0034 0123     		movs	r3, #1
+ 168 0036 03FA01F1 		lsl	r1, r3, r1
+ 169              	.LVL11:
+ 170 003a 054A     		ldr	r2, .L16+8
+ 171 003c 1368     		ldr	r3, [r2]
+ 172 003e 23EA0103 		bic	r3, r3, r1
+ 173 0042 1360     		str	r3, [r2]
+ 174              	.L11:
+ 114:../src/RCC_program.c **** 			//default			: /* Return Error */ 					break;
+ 115:../src/RCC_program.c **** 		}
+ 116:../src/RCC_program.c **** 		
+ 117:../src/RCC_program.c **** 	}
+ 118:../src/RCC_program.c **** 	else
+ 119:../src/RCC_program.c **** 	{
+ 120:../src/RCC_program.c **** 		/* Return Error */
+ 121:../src/RCC_program.c **** 	}
+ 122:../src/RCC_program.c **** 	
+ 123:../src/RCC_program.c **** 	
+ 124:../src/RCC_program.c **** 	
+ 125:../src/RCC_program.c **** }...
+ 175              		.loc 1 125 0
+ 176 0044 7047     		bx	lr
+ 177              	.L17:
+ 178 0046 00BF     		.align	2
+ 179              	.L16:
+ 180 0048 14100240 		.word	1073877012
+ 181 004c 1C100240 		.word	1073877020
+ 182 0050 18100240 		.word	1073877016
+ 183              		.cfi_endproc
+ 184              	.LFE2:
+ 186              		.text
+ 187              	.Letext0:
+ 188              		.file 2 "../include/STD_TYPES.h"
+DEFINED SYMBOLS
+                            *ABS*:00000000 RCC_program.c
+C:\Users\Abdullah\AppData\Local\Temp\ccRdJLVg.s:16     .text.RCC_voidInitSysClock:00000000 $t
+C:\Users\Abdullah\AppData\Local\Temp\ccRdJLVg.s:23     .text.RCC_voidInitSysClock:00000000 RCC_voidInitSysClock
+C:\Users\Abdullah\AppData\Local\Temp\ccRdJLVg.s:44     .text.RCC_voidInitSysClock:00000010 $d
+C:\Users\Abdullah\AppData\Local\Temp\ccRdJLVg.s:49     .text.RCC_voidEnableClock:00000000 $t
+C:\Users\Abdullah\AppData\Local\Temp\ccRdJLVg.s:56     .text.RCC_voidEnableClock:00000000 RCC_voidEnableClock
+C:\Users\Abdullah\AppData\Local\Temp\ccRdJLVg.s:111    .text.RCC_voidEnableClock:00000040 $d
+C:\Users\Abdullah\AppData\Local\Temp\ccRdJLVg.s:118    .text.RCC_voidDisableClock:00000000 $t
+C:\Users\Abdullah\AppData\Local\Temp\ccRdJLVg.s:125    .text.RCC_voidDisableClock:00000000 RCC_voidDisableClock
+C:\Users\Abdullah\AppData\Local\Temp\ccRdJLVg.s:180    .text.RCC_voidDisableClock:00000048 $d
+                           .group:00000000 wm4.0.c450a18b2a29049e2cbb4137d58ca9b1
+                           .group:00000000 wm4.BIT_MATH.h.8.a629e8b5dbf225be1fcf00c2fe2d9c92
+                           .group:00000000 wm4.RCC_private.h.7.f5890d1cf37a2f3ba66e9e33b3593d45
+                           .group:00000000 wm4.RCC_config.h.7.fcb20a41d0c5ddfb259374d9d0cf5e95
+
+NO UNDEFINED SYMBOLS

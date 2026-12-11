@@ -1,0 +1,222 @@
+   1              		.cpu cortex-m3
+   2              		.eabi_attribute 20, 1
+   3              		.eabi_attribute 21, 1
+   4              		.eabi_attribute 23, 3
+   5              		.eabi_attribute 24, 1
+   6              		.eabi_attribute 25, 1
+   7              		.eabi_attribute 26, 1
+   8              		.eabi_attribute 30, 1
+   9              		.eabi_attribute 34, 1
+  10              		.eabi_attribute 18, 4
+  11              		.file	"SYSTIC_program.c"
+  12              		.text
+  13              	.Ltext0:
+  14              		.cfi_sections	.debug_frame
+  15              		.section	.text.MSYSTICK_voidInit,"ax",%progbits
+  16              		.align	1
+  17              		.global	MSYSTICK_voidInit
+  18              		.syntax unified
+  19              		.thumb
+  20              		.thumb_func
+  21              		.fpu softvfp
+  23              	MSYSTICK_voidInit:
+  24              	.LFB0:
+  25              		.file 1 "../src/SYSTIC_program.c"
+   1:../src/SYSTIC_program.c **** /************************************************************************
+   2:../src/SYSTIC_program.c ****  *	 Date   : Mar 29, 2022
+   3:../src/SYSTIC_program.c ****  *   Author : Abdullah Khalid
+   4:../src/SYSTIC_program.c ****  * 	 Version: 01
+   5:../src/SYSTIC_program.c ****  ************************************************************************/
+   6:../src/SYSTIC_program.c **** 
+   7:../src/SYSTIC_program.c **** 
+   8:../src/SYSTIC_program.c **** 
+   9:../src/SYSTIC_program.c **** #include "STD_TYPES.h"
+  10:../src/SYSTIC_program.c **** #include "BIT_MATH.h"
+  11:../src/SYSTIC_program.c **** 
+  12:../src/SYSTIC_program.c **** 
+  13:../src/SYSTIC_program.c **** #include "SYSTIC_interface.h"
+  14:../src/SYSTIC_program.c **** #include "SYSTIC_private.h"
+  15:../src/SYSTIC_program.c **** #include "SYSTIC_config.h"
+  16:../src/SYSTIC_program.c **** 
+  17:../src/SYSTIC_program.c **** 
+  18:../src/SYSTIC_program.c **** 
+  19:../src/SYSTIC_program.c **** void MSYSTICK_voidInit(void)
+  20:../src/SYSTIC_program.c **** {
+  26              		.loc 1 20 0
+  27              		.cfi_startproc
+  28              		@ args = 0, pretend = 0, frame = 0
+  29              		@ frame_needed = 0, uses_anonymous_args = 0
+  30              		@ link register save eliminated.
+  21:../src/SYSTIC_program.c **** 	#if   	CLOCK == AHB 
+  22:../src/SYSTIC_program.c **** 	SET_BIT(SYSTIC_t -> STK_CTRL , 2);
+  23:../src/SYSTIC_program.c **** 	
+  24:../src/SYSTIC_program.c **** 	#elif 	CLOCK == AHB_8
+  25:../src/SYSTIC_program.c **** 	CLR_BIT(SYSTIC -> STK_CTRL , 2);
+  31              		.loc 1 25 0
+  32 0000 054B     		ldr	r3, .L2
+  33 0002 1A68     		ldr	r2, [r3]
+  34 0004 22F00402 		bic	r2, r2, #4
+  35 0008 1A60     		str	r2, [r3]
+  26:../src/SYSTIC_program.c **** 	
+  27:../src/SYSTIC_program.c **** 	#endif
+  28:../src/SYSTIC_program.c **** 	
+  29:../src/SYSTIC_program.c **** 	#if 	EXCEPTION_STATE == ON
+  30:../src/SYSTIC_program.c **** 	SET_BIT(SYSTIC -> STK_CTRL , 1);
+  36              		.loc 1 30 0
+  37 000a 1A68     		ldr	r2, [r3]
+  38 000c 42F00202 		orr	r2, r2, #2
+  39 0010 1A60     		str	r2, [r3]
+  31:../src/SYSTIC_program.c **** 	
+  32:../src/SYSTIC_program.c **** 	#elif	EXCEPTION_STATE == OFF 
+  33:../src/SYSTIC_program.c **** 	CLR_BIT(SYSTIC -> STK_CTRL , 1);
+  34:../src/SYSTIC_program.c **** 	
+  35:../src/SYSTIC_program.c **** 	#endif
+  36:../src/SYSTIC_program.c **** 	
+  37:../src/SYSTIC_program.c **** 	SYSTIC -> STK_LOAD=0;
+  40              		.loc 1 37 0
+  41 0012 0022     		movs	r2, #0
+  42 0014 5A60     		str	r2, [r3, #4]
+  38:../src/SYSTIC_program.c **** }
+  43              		.loc 1 38 0
+  44 0016 7047     		bx	lr
+  45              	.L3:
+  46              		.align	2
+  47              	.L2:
+  48 0018 10E000E0 		.word	-536813552
+  49              		.cfi_endproc
+  50              	.LFE0:
+  52              		.section	.text.MSYSTICK_voidStartCounting,"ax",%progbits
+  53              		.align	1
+  54              		.global	MSYSTICK_voidStartCounting
+  55              		.syntax unified
+  56              		.thumb
+  57              		.thumb_func
+  58              		.fpu softvfp
+  60              	MSYSTICK_voidStartCounting:
+  61              	.LFB1:
+  39:../src/SYSTIC_program.c **** 
+  40:../src/SYSTIC_program.c **** void MSYSTICK_voidStartCounting(void)
+  41:../src/SYSTIC_program.c **** {
+  62              		.loc 1 41 0
+  63              		.cfi_startproc
+  64              		@ args = 0, pretend = 0, frame = 0
+  65              		@ frame_needed = 0, uses_anonymous_args = 0
+  66              		@ link register save eliminated.
+  42:../src/SYSTIC_program.c **** 	SET_BIT(SYSTIC -> STK_CTRL , 0);
+  67              		.loc 1 42 0
+  68 0000 024A     		ldr	r2, .L5
+  69 0002 1368     		ldr	r3, [r2]
+  70 0004 43F00103 		orr	r3, r3, #1
+  71 0008 1360     		str	r3, [r2]
+  43:../src/SYSTIC_program.c **** }
+  72              		.loc 1 43 0
+  73 000a 7047     		bx	lr
+  74              	.L6:
+  75              		.align	2
+  76              	.L5:
+  77 000c 10E000E0 		.word	-536813552
+  78              		.cfi_endproc
+  79              	.LFE1:
+  81              		.section	.text.MSYSTICK_voidStopCounting,"ax",%progbits
+  82              		.align	1
+  83              		.global	MSYSTICK_voidStopCounting
+  84              		.syntax unified
+  85              		.thumb
+  86              		.thumb_func
+  87              		.fpu softvfp
+  89              	MSYSTICK_voidStopCounting:
+  90              	.LFB2:
+  44:../src/SYSTIC_program.c **** 
+  45:../src/SYSTIC_program.c **** void MSYSTICK_voidStopCounting(void)
+  46:../src/SYSTIC_program.c **** {
+  91              		.loc 1 46 0
+  92              		.cfi_startproc
+  93              		@ args = 0, pretend = 0, frame = 0
+  94              		@ frame_needed = 0, uses_anonymous_args = 0
+  95              		@ link register save eliminated.
+  47:../src/SYSTIC_program.c **** 	CLR_BIT(SYSTIC -> STK_CTRL , 0);
+  96              		.loc 1 47 0
+  97 0000 024A     		ldr	r2, .L8
+  98 0002 1368     		ldr	r3, [r2]
+  99 0004 23F00103 		bic	r3, r3, #1
+ 100 0008 1360     		str	r3, [r2]
+  48:../src/SYSTIC_program.c **** 
+  49:../src/SYSTIC_program.c **** }
+ 101              		.loc 1 49 0
+ 102 000a 7047     		bx	lr
+ 103              	.L9:
+ 104              		.align	2
+ 105              	.L8:
+ 106 000c 10E000E0 		.word	-536813552
+ 107              		.cfi_endproc
+ 108              	.LFE2:
+ 110              		.section	.text.MSYSTICK_voidSetDelay,"ax",%progbits
+ 111              		.align	1
+ 112              		.global	MSYSTICK_voidSetDelay
+ 113              		.syntax unified
+ 114              		.thumb
+ 115              		.thumb_func
+ 116              		.fpu softvfp
+ 118              	MSYSTICK_voidSetDelay:
+ 119              	.LFB3:
+  50:../src/SYSTIC_program.c **** 
+  51:../src/SYSTIC_program.c **** void MSYSTICK_voidSetDelay(uint16 Copy_uint16Delay_ms)
+  52:../src/SYSTIC_program.c **** {
+ 120              		.loc 1 52 0
+ 121              		.cfi_startproc
+ 122              		@ args = 0, pretend = 0, frame = 0
+ 123              		@ frame_needed = 0, uses_anonymous_args = 0
+ 124              		@ link register save eliminated.
+ 125              	.LVL0:
+  53:../src/SYSTIC_program.c **** 	/* Calculate Tick Time in micro Seconds */
+  54:../src/SYSTIC_program.c **** 	
+  55:../src/SYSTIC_program.c **** 	uint8 Local_uint8TickTime = (1000000 / CLOCK );
+  56:../src/SYSTIC_program.c **** 	
+  57:../src/SYSTIC_program.c **** 	/*Calculate Ticks Required */
+  58:../src/SYSTIC_program.c **** 	
+  59:../src/SYSTIC_program.c **** 	uint32 Local_uint32TicksNumber =((Copy_uint16Delay_ms / Local_uint8TickTime)	* 1000);
+ 126              		.loc 1 59 0
+ 127 0000 4FF47A73 		mov	r3, #1000
+ 128 0004 03FB00F0 		mul	r0, r3, r0
+ 129              	.LVL1:
+  60:../src/SYSTIC_program.c **** 	
+  61:../src/SYSTIC_program.c **** 	/* Assign Ticks Number To Load Register */
+  62:../src/SYSTIC_program.c **** 	
+  63:../src/SYSTIC_program.c **** 	SYSTIC -> STK_LOAD = Local_uint32TicksNumber;
+ 130              		.loc 1 63 0
+ 131 0008 014B     		ldr	r3, .L11
+ 132 000a 5860     		str	r0, [r3, #4]
+  64:../src/SYSTIC_program.c **** 	
+  65:../src/SYSTIC_program.c **** }
+ 133              		.loc 1 65 0
+ 134 000c 7047     		bx	lr
+ 135              	.L12:
+ 136 000e 00BF     		.align	2
+ 137              	.L11:
+ 138 0010 10E000E0 		.word	-536813552
+ 139              		.cfi_endproc
+ 140              	.LFE3:
+ 142              		.text
+ 143              	.Letext0:
+ 144              		.file 2 "../include/STD_TYPES.h"
+ 145              		.file 3 "../include/SYSTIC_private.h"
+DEFINED SYMBOLS
+                            *ABS*:00000000 SYSTIC_program.c
+C:\Users\Abdullah\AppData\Local\Temp\ccNT2q6G.s:16     .text.MSYSTICK_voidInit:00000000 $t
+C:\Users\Abdullah\AppData\Local\Temp\ccNT2q6G.s:23     .text.MSYSTICK_voidInit:00000000 MSYSTICK_voidInit
+C:\Users\Abdullah\AppData\Local\Temp\ccNT2q6G.s:48     .text.MSYSTICK_voidInit:00000018 $d
+C:\Users\Abdullah\AppData\Local\Temp\ccNT2q6G.s:53     .text.MSYSTICK_voidStartCounting:00000000 $t
+C:\Users\Abdullah\AppData\Local\Temp\ccNT2q6G.s:60     .text.MSYSTICK_voidStartCounting:00000000 MSYSTICK_voidStartCounting
+C:\Users\Abdullah\AppData\Local\Temp\ccNT2q6G.s:77     .text.MSYSTICK_voidStartCounting:0000000c $d
+C:\Users\Abdullah\AppData\Local\Temp\ccNT2q6G.s:82     .text.MSYSTICK_voidStopCounting:00000000 $t
+C:\Users\Abdullah\AppData\Local\Temp\ccNT2q6G.s:89     .text.MSYSTICK_voidStopCounting:00000000 MSYSTICK_voidStopCounting
+C:\Users\Abdullah\AppData\Local\Temp\ccNT2q6G.s:106    .text.MSYSTICK_voidStopCounting:0000000c $d
+C:\Users\Abdullah\AppData\Local\Temp\ccNT2q6G.s:111    .text.MSYSTICK_voidSetDelay:00000000 $t
+C:\Users\Abdullah\AppData\Local\Temp\ccNT2q6G.s:118    .text.MSYSTICK_voidSetDelay:00000000 MSYSTICK_voidSetDelay
+C:\Users\Abdullah\AppData\Local\Temp\ccNT2q6G.s:138    .text.MSYSTICK_voidSetDelay:00000010 $d
+                           .group:00000000 wm4.0.c450a18b2a29049e2cbb4137d58ca9b1
+                           .group:00000000 wm4.BIT_MATH.h.8.a629e8b5dbf225be1fcf00c2fe2d9c92
+                           .group:00000000 wm4.SYSTIC_private.h.9.6d2f0595a40e9429ae838f2777509705
+                           .group:00000000 wm4.SYSTIC_config.h.9.66370a4f51e0a03043f85f560c498b70
+
+NO UNDEFINED SYMBOLS

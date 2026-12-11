@@ -1,0 +1,84 @@
+   1              		.cpu cortex-m3
+   2              		.eabi_attribute 20, 1
+   3              		.eabi_attribute 21, 1
+   4              		.eabi_attribute 23, 3
+   5              		.eabi_attribute 24, 1
+   6              		.eabi_attribute 25, 1
+   7              		.eabi_attribute 26, 1
+   8              		.eabi_attribute 30, 1
+   9              		.eabi_attribute 34, 1
+  10              		.eabi_attribute 18, 4
+  11              		.file	"SCB_program.c"
+  12              		.text
+  13              	.Ltext0:
+  14              		.cfi_sections	.debug_frame
+  15              		.section	.text.MSCB_voidDetermineGroupSub,"ax",%progbits
+  16              		.align	1
+  17              		.global	MSCB_voidDetermineGroupSub
+  18              		.syntax unified
+  19              		.thumb
+  20              		.thumb_func
+  21              		.fpu softvfp
+  23              	MSCB_voidDetermineGroupSub:
+  24              	.LFB0:
+  25              		.file 1 "../src/SCB_program.c"
+   1:../src/SCB_program.c **** /************************************************************************
+   2:../src/SCB_program.c ****  *	 Date   : Mar 28, 2022
+   3:../src/SCB_program.c ****  *   Author : Abdullah Khalid
+   4:../src/SCB_program.c ****  * 	 Version: 01
+   5:../src/SCB_program.c ****  ************************************************************************/
+   6:../src/SCB_program.c **** 
+   7:../src/SCB_program.c **** 
+   8:../src/SCB_program.c **** #include "STD_TYPES.h"
+   9:../src/SCB_program.c **** #include "BIT_MATH.h"
+  10:../src/SCB_program.c **** 
+  11:../src/SCB_program.c **** 
+  12:../src/SCB_program.c **** #include "SCB_interface.h"
+  13:../src/SCB_program.c **** #include "SCB_private.h"
+  14:../src/SCB_program.c **** #include "SCB_config.h"
+  15:../src/SCB_program.c **** 
+  16:../src/SCB_program.c **** 
+  17:../src/SCB_program.c **** 
+  18:../src/SCB_program.c **** void MSCB_voidDetermineGroupSub(uint32 Copy_uint32GruopSubNumber)
+  19:../src/SCB_program.c **** {
+  26              		.loc 1 19 0
+  27              		.cfi_startproc
+  28              		@ args = 0, pretend = 0, frame = 0
+  29              		@ frame_needed = 0, uses_anonymous_args = 0
+  30              		@ link register save eliminated.
+  31              	.LVL0:
+  20:../src/SCB_program.c **** 	CLR_BIT(SCB_AIRCR,8);
+  32              		.loc 1 20 0
+  33 0000 034A     		ldr	r2, .L2
+  34 0002 1368     		ldr	r3, [r2]
+  21:../src/SCB_program.c **** 	CLR_BIT(SCB_AIRCR,9);
+  22:../src/SCB_program.c **** 	CLR_BIT(SCB_AIRCR,10);
+  35              		.loc 1 22 0
+  36 0004 23F4E063 		bic	r3, r3, #1792
+  23:../src/SCB_program.c **** 	SCB_AIRCR |= Copy_uint32GruopSubNumber;
+  37              		.loc 1 23 0
+  38 0008 0343     		orrs	r3, r3, r0
+  39 000a 1360     		str	r3, [r2]
+  24:../src/SCB_program.c **** }
+  40              		.loc 1 24 0
+  41 000c 7047     		bx	lr
+  42              	.L3:
+  43 000e 00BF     		.align	2
+  44              	.L2:
+  45 0010 0CED00E0 		.word	-536810228
+  46              		.cfi_endproc
+  47              	.LFE0:
+  49              		.text
+  50              	.Letext0:
+  51              		.file 2 "../include/STD_TYPES.h"
+DEFINED SYMBOLS
+                            *ABS*:00000000 SCB_program.c
+C:\Users\Abdullah\AppData\Local\Temp\ccpPAs5v.s:16     .text.MSCB_voidDetermineGroupSub:00000000 $t
+C:\Users\Abdullah\AppData\Local\Temp\ccpPAs5v.s:23     .text.MSCB_voidDetermineGroupSub:00000000 MSCB_voidDetermineGroupSub
+C:\Users\Abdullah\AppData\Local\Temp\ccpPAs5v.s:45     .text.MSCB_voidDetermineGroupSub:00000010 $d
+                           .group:00000000 wm4.0.c450a18b2a29049e2cbb4137d58ca9b1
+                           .group:00000000 wm4.BIT_MATH.h.8.a629e8b5dbf225be1fcf00c2fe2d9c92
+                           .group:00000000 wm4.SCB_interface.h.9.ce7755ba3de33e9e526050059f686677
+                           .group:00000000 wm4.SCB_private.h.10.ddbf184a339c89c1856c5b1f9807aea4
+
+NO UNDEFINED SYMBOLS

@@ -1,0 +1,513 @@
+   1              		.cpu cortex-m3
+   2              		.eabi_attribute 20, 1
+   3              		.eabi_attribute 21, 1
+   4              		.eabi_attribute 23, 3
+   5              		.eabi_attribute 24, 1
+   6              		.eabi_attribute 25, 1
+   7              		.eabi_attribute 26, 1
+   8              		.eabi_attribute 30, 1
+   9              		.eabi_attribute 34, 1
+  10              		.eabi_attribute 18, 4
+  11              		.file	"main.c"
+  12              		.text
+  13              	.Ltext0:
+  14              		.cfi_sections	.debug_frame
+  15              		.section	.text.main,"ax",%progbits
+  16              		.align	1
+  17              		.global	main
+  18              		.syntax unified
+  19              		.thumb
+  20              		.thumb_func
+  21              		.fpu softvfp
+  23              	main:
+  24              	.LFB0:
+  25              		.file 1 "../src/main.c"
+   1:../src/main.c **** /*
+   2:../src/main.c ****  * main.c
+   3:../src/main.c ****  *
+   4:../src/main.c ****  *  Created on: Mar 29, 2022
+   5:../src/main.c ****  *      Author: Abdullah
+   6:../src/main.c ****  */
+   7:../src/main.c **** 
+   8:../src/main.c **** #include "STD_TYPES.h"
+   9:../src/main.c **** #include "BIT_MATH.h"
+  10:../src/main.c **** 
+  11:../src/main.c **** #include "RCC_interface.h"
+  12:../src/main.c **** #include "GPIO_interface.h"
+  13:../src/main.c **** #include "NVIC_interface.h"
+  14:../src/main.c **** #include "SYSTIC_interface.h"
+  15:../src/main.c **** 
+  16:../src/main.c **** 
+  17:../src/main.c **** 
+  18:../src/main.c **** void main(void)
+  19:../src/main.c **** {
+  26              		.loc 1 19 0
+  27              		.cfi_startproc
+  28              		@ Volatile: function does not return.
+  29              		@ args = 0, pretend = 0, frame = 0
+  30              		@ frame_needed = 0, uses_anonymous_args = 0
+  31 0000 08B5     		push	{r3, lr}
+  32              		.cfi_def_cfa_offset 8
+  33              		.cfi_offset 3, -8
+  34              		.cfi_offset 14, -4
+  20:../src/main.c **** 	/* Initialize RCC */
+  21:../src/main.c **** 	RCC_voidInitSysClock();
+  35              		.loc 1 21 0
+  36 0002 FFF7FEFF 		bl	RCC_voidInitSysClock
+  37              	.LVL0:
+  22:../src/main.c **** 	/* Enable Clock For GPIOA */
+  23:../src/main.c **** 	RCC_voidEnableClock(RCC_APB2,2);
+  38              		.loc 1 23 0
+  39 0006 0221     		movs	r1, #2
+  40 0008 0846     		mov	r0, r1
+  41 000a FFF7FEFF 		bl	RCC_voidEnableClock
+  42              	.LVL1:
+  24:../src/main.c **** 	/* Set PIN0 - PIN7 in PortA as Output */
+  25:../src/main.c **** 	MGPIO_voidSetPinDirection(GPIOA , PIN0 , OUTPUT_SPEED_10MHZ_PP);
+  43              		.loc 1 25 0
+  44 000e 0122     		movs	r2, #1
+  45 0010 0021     		movs	r1, #0
+  46 0012 0846     		mov	r0, r1
+  47 0014 FFF7FEFF 		bl	MGPIO_voidSetPinDirection
+  48              	.LVL2:
+  26:../src/main.c **** 	MGPIO_voidSetPinDirection(GPIOA , PIN1 , OUTPUT_SPEED_10MHZ_PP);
+  49              		.loc 1 26 0
+  50 0018 0122     		movs	r2, #1
+  51 001a 1146     		mov	r1, r2
+  52 001c 0020     		movs	r0, #0
+  53 001e FFF7FEFF 		bl	MGPIO_voidSetPinDirection
+  54              	.LVL3:
+  27:../src/main.c **** 	MGPIO_voidSetPinDirection(GPIOA , PIN2 , OUTPUT_SPEED_10MHZ_PP);
+  55              		.loc 1 27 0
+  56 0022 0122     		movs	r2, #1
+  57 0024 0221     		movs	r1, #2
+  58 0026 0020     		movs	r0, #0
+  59 0028 FFF7FEFF 		bl	MGPIO_voidSetPinDirection
+  60              	.LVL4:
+  28:../src/main.c **** 	MGPIO_voidSetPinDirection(GPIOA , PIN3 , OUTPUT_SPEED_10MHZ_PP);
+  61              		.loc 1 28 0
+  62 002c 0122     		movs	r2, #1
+  63 002e 0321     		movs	r1, #3
+  64 0030 0020     		movs	r0, #0
+  65 0032 FFF7FEFF 		bl	MGPIO_voidSetPinDirection
+  66              	.LVL5:
+  29:../src/main.c **** 	MGPIO_voidSetPinDirection(GPIOA , PIN4 , OUTPUT_SPEED_10MHZ_PP);
+  67              		.loc 1 29 0
+  68 0036 0122     		movs	r2, #1
+  69 0038 0421     		movs	r1, #4
+  70 003a 0020     		movs	r0, #0
+  71 003c FFF7FEFF 		bl	MGPIO_voidSetPinDirection
+  72              	.LVL6:
+  30:../src/main.c **** 	MGPIO_voidSetPinDirection(GPIOA , PIN5 , OUTPUT_SPEED_10MHZ_PP);
+  73              		.loc 1 30 0
+  74 0040 0122     		movs	r2, #1
+  75 0042 0521     		movs	r1, #5
+  76 0044 0020     		movs	r0, #0
+  77 0046 FFF7FEFF 		bl	MGPIO_voidSetPinDirection
+  78              	.LVL7:
+  31:../src/main.c **** 	MGPIO_voidSetPinDirection(GPIOA , PIN6 , OUTPUT_SPEED_10MHZ_PP);
+  79              		.loc 1 31 0
+  80 004a 0122     		movs	r2, #1
+  81 004c 0621     		movs	r1, #6
+  82 004e 0020     		movs	r0, #0
+  83 0050 FFF7FEFF 		bl	MGPIO_voidSetPinDirection
+  84              	.LVL8:
+  32:../src/main.c **** 	MGPIO_voidSetPinDirection(GPIOA , PIN7 , OUTPUT_SPEED_10MHZ_PP);
+  85              		.loc 1 32 0
+  86 0054 0122     		movs	r2, #1
+  87 0056 0721     		movs	r1, #7
+  88 0058 0020     		movs	r0, #0
+  89 005a FFF7FEFF 		bl	MGPIO_voidSetPinDirection
+  90              	.LVL9:
+  33:../src/main.c **** 	/* Initialize SYSTICK */
+  34:../src/main.c **** 	MSYSTICK_voidInit();
+  91              		.loc 1 34 0
+  92 005e FFF7FEFF 		bl	MSYSTICK_voidInit
+  93              	.LVL10:
+  35:../src/main.c **** 	/* Determine Delay Value */
+  36:../src/main.c **** 	MSYSTICK_voidSetDelay(200);
+  94              		.loc 1 36 0
+  95 0062 C820     		movs	r0, #200
+  96 0064 FFF7FEFF 		bl	MSYSTICK_voidSetDelay
+  97              	.LVL11:
+  37:../src/main.c **** 	/* Start SYSTICK */
+  38:../src/main.c **** 	MSYSTICK_voidStartCounting();
+  98              		.loc 1 38 0
+  99 0068 FFF7FEFF 		bl	MSYSTICK_voidStartCounting
+ 100              	.LVL12:
+ 101              	.L2:
+ 102 006c FEE7     		b	.L2
+ 103              		.cfi_endproc
+ 104              	.LFE0:
+ 106              		.section	.text.SysTick_Handler,"ax",%progbits
+ 107              		.align	1
+ 108              		.global	SysTick_Handler
+ 109              		.syntax unified
+ 110              		.thumb
+ 111              		.thumb_func
+ 112              		.fpu softvfp
+ 114              	SysTick_Handler:
+ 115              	.LFB1:
+  39:../src/main.c **** 	while(1)
+  40:../src/main.c **** 	{
+  41:../src/main.c **** 
+  42:../src/main.c **** 	}
+  43:../src/main.c **** }
+  44:../src/main.c **** 
+  45:../src/main.c **** void SysTick_Handler(void)
+  46:../src/main.c **** {
+ 116              		.loc 1 46 0
+ 117              		.cfi_startproc
+ 118              		@ args = 0, pretend = 0, frame = 0
+ 119              		@ frame_needed = 0, uses_anonymous_args = 0
+ 120 0000 08B5     		push	{r3, lr}
+ 121              		.cfi_def_cfa_offset 8
+ 122              		.cfi_offset 3, -8
+ 123              		.cfi_offset 14, -4
+  47:../src/main.c **** 	static uint8 i=0;
+  48:../src/main.c **** 	static uint8 flag=0;
+  49:../src/main.c **** 	static sint8 mid_a=3;
+  50:../src/main.c **** 	static uint8 mid_b=4;
+  51:../src/main.c **** 	static uint8 scenario=0;
+  52:../src/main.c **** 			if(scenario<64)
+ 124              		.loc 1 52 0
+ 125 0002 464B     		ldr	r3, .L19
+ 126 0004 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 127 0006 3F2B     		cmp	r3, #63
+ 128 0008 0ED8     		bhi	.L5
+  53:../src/main.c **** 			{
+  54:../src/main.c **** 				if(i<=7 && flag==0)
+ 129              		.loc 1 54 0
+ 130 000a 454B     		ldr	r3, .L19+4
+ 131 000c 1978     		ldrb	r1, [r3]	@ zero_extendqisi2
+ 132 000e 0729     		cmp	r1, #7
+ 133 0010 02D8     		bhi	.L6
+ 134              		.loc 1 54 0 is_stmt 0 discriminator 1
+ 135 0012 444B     		ldr	r3, .L19+8
+ 136 0014 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 137 0016 03B3     		cbz	r3, .L13
+ 138              	.L6:
+  55:../src/main.c **** 								{
+  56:../src/main.c **** 									MGPIO_voidTogglePin(GPIOA , i);
+  57:../src/main.c **** 									i++;
+  58:../src/main.c **** 								}
+  59:../src/main.c **** 								else if (i==8 || (i<=7 && i>=0))
+ 139              		.loc 1 59 0 is_stmt 1
+ 140 0018 0829     		cmp	r1, #8
+ 141 001a 26D9     		bls	.L14
+ 142              	.L7:
+  60:../src/main.c **** 								{
+  61:../src/main.c **** 									flag=1;
+  62:../src/main.c **** 									i-=1;
+  63:../src/main.c **** 									MGPIO_voidTogglePin(GPIOA , i);
+  64:../src/main.c **** 								}
+  65:../src/main.c **** 								if(i==0)
+ 143              		.loc 1 65 0
+ 144 001c 404B     		ldr	r3, .L19+4
+ 145 001e 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 146 0020 13B9     		cbnz	r3, .L5
+  66:../src/main.c **** 								{
+  67:../src/main.c **** 									flag=0;
+ 147              		.loc 1 67 0
+ 148 0022 404B     		ldr	r3, .L19+8
+ 149 0024 0022     		movs	r2, #0
+ 150 0026 1A70     		strb	r2, [r3]
+ 151              	.L5:
+  68:../src/main.c **** 								}
+  69:../src/main.c **** 			}
+  70:../src/main.c **** 			if(scenario>=64 && scenario<96)
+ 152              		.loc 1 70 0
+ 153 0028 3C4B     		ldr	r3, .L19
+ 154 002a 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 155 002c 403B     		subs	r3, r3, #64
+ 156 002e DBB2     		uxtb	r3, r3
+ 157 0030 1F2B     		cmp	r3, #31
+ 158 0032 25D9     		bls	.L15
+ 159              	.L8:
+  71:../src/main.c **** 			{
+  72:../src/main.c **** 				MGPIO_voidTogglePin(GPIOA , mid_a--);
+  73:../src/main.c **** 				MGPIO_voidTogglePin(GPIOA , mid_b++);
+  74:../src/main.c **** 
+  75:../src/main.c **** 			}
+  76:../src/main.c **** 			scenario++;
+ 160              		.loc 1 76 0
+ 161 0034 394A     		ldr	r2, .L19
+ 162 0036 1378     		ldrb	r3, [r2]	@ zero_extendqisi2
+ 163 0038 0133     		adds	r3, r3, #1
+ 164 003a DBB2     		uxtb	r3, r3
+ 165 003c 1370     		strb	r3, [r2]
+  77:../src/main.c **** 			if(mid_a<0 && mid_b>7)
+ 166              		.loc 1 77 0
+ 167 003e 3A4A     		ldr	r2, .L19+12
+ 168 0040 92F90020 		ldrsb	r2, [r2]
+ 169 0044 002A     		cmp	r2, #0
+ 170 0046 2ADB     		blt	.L16
+ 171              	.L9:
+  78:../src/main.c **** 			{
+  79:../src/main.c **** 				mid_a=3;
+  80:../src/main.c **** 				mid_b=4;
+  81:../src/main.c **** 			}
+  82:../src/main.c **** 			if(scenario>=96 && scenario<112)
+ 172              		.loc 1 82 0
+ 173 0048 603B     		subs	r3, r3, #96
+ 174 004a DBB2     		uxtb	r3, r3
+ 175 004c 0F2B     		cmp	r3, #15
+ 176 004e 31D9     		bls	.L17
+ 177              	.L10:
+  83:../src/main.c **** 			{
+  84:../src/main.c **** 				MSYSTICK_voidStopCounting();
+  85:../src/main.c **** 				MSYSTICK_voidSetDelay(500);
+  86:../src/main.c **** 				MSYSTICK_voidStartCounting();
+  87:../src/main.c **** 				MGPIO_voidTogglePin(GPIOA ,0);
+  88:../src/main.c **** 				MGPIO_voidTogglePin(GPIOA ,1);
+  89:../src/main.c **** 				MGPIO_voidTogglePin(GPIOA ,2);
+  90:../src/main.c **** 				MGPIO_voidTogglePin(GPIOA ,3);
+  91:../src/main.c **** 				MGPIO_voidTogglePin(GPIOA ,4);
+  92:../src/main.c **** 				MGPIO_voidTogglePin(GPIOA ,5);
+  93:../src/main.c **** 				MGPIO_voidTogglePin(GPIOA ,6);
+  94:../src/main.c **** 				MGPIO_voidTogglePin(GPIOA ,7);
+  95:../src/main.c **** 			}
+  96:../src/main.c **** 
+  97:../src/main.c **** 
+  98:../src/main.c **** 
+  99:../src/main.c **** 
+ 100:../src/main.c **** 
+ 101:../src/main.c **** 
+ 102:../src/main.c **** 			if(scenario==112)
+ 178              		.loc 1 102 0
+ 179 0050 324B     		ldr	r3, .L19
+ 180 0052 1B78     		ldrb	r3, [r3]	@ zero_extendqisi2
+ 181 0054 702B     		cmp	r3, #112
+ 182 0056 56D0     		beq	.L18
+ 183              	.L4:
+ 103:../src/main.c **** 			{
+ 104:../src/main.c **** 				scenario=0;
+ 105:../src/main.c **** 				MSYSTICK_voidStopCounting();
+ 106:../src/main.c **** 				MSYSTICK_voidSetDelay(200);
+ 107:../src/main.c **** 				MSYSTICK_voidStartCounting();
+ 108:../src/main.c **** 			}
+ 109:../src/main.c **** 
+ 110:../src/main.c **** 
+ 111:../src/main.c **** 
+ 112:../src/main.c **** 
+ 113:../src/main.c **** }
+ 184              		.loc 1 113 0
+ 185 0058 08BD     		pop	{r3, pc}
+ 186              	.L13:
+  56:../src/main.c **** 									i++;
+ 187              		.loc 1 56 0
+ 188 005a 0020     		movs	r0, #0
+ 189 005c FFF7FEFF 		bl	MGPIO_voidTogglePin
+ 190              	.LVL13:
+  57:../src/main.c **** 								}
+ 191              		.loc 1 57 0
+ 192 0060 2F4A     		ldr	r2, .L19+4
+ 193 0062 1378     		ldrb	r3, [r2]	@ zero_extendqisi2
+ 194 0064 0133     		adds	r3, r3, #1
+ 195 0066 1370     		strb	r3, [r2]
+ 196 0068 D8E7     		b	.L7
+ 197              	.L14:
+  61:../src/main.c **** 									i-=1;
+ 198              		.loc 1 61 0
+ 199 006a 2E4B     		ldr	r3, .L19+8
+ 200 006c 0122     		movs	r2, #1
+ 201 006e 1A70     		strb	r2, [r3]
+  62:../src/main.c **** 									MGPIO_voidTogglePin(GPIOA , i);
+ 202              		.loc 1 62 0
+ 203 0070 0139     		subs	r1, r1, #1
+ 204 0072 C9B2     		uxtb	r1, r1
+ 205 0074 2A4B     		ldr	r3, .L19+4
+ 206 0076 1970     		strb	r1, [r3]
+  63:../src/main.c **** 								}
+ 207              		.loc 1 63 0
+ 208 0078 0020     		movs	r0, #0
+ 209 007a FFF7FEFF 		bl	MGPIO_voidTogglePin
+ 210              	.LVL14:
+ 211 007e CDE7     		b	.L7
+ 212              	.L15:
+  72:../src/main.c **** 				MGPIO_voidTogglePin(GPIOA , mid_b++);
+ 213              		.loc 1 72 0
+ 214 0080 294B     		ldr	r3, .L19+12
+ 215 0082 1978     		ldrb	r1, [r3]	@ zero_extendqisi2
+ 216 0084 4A1E     		subs	r2, r1, #1
+ 217 0086 1A70     		strb	r2, [r3]
+ 218 0088 0020     		movs	r0, #0
+ 219 008a FFF7FEFF 		bl	MGPIO_voidTogglePin
+ 220              	.LVL15:
+  73:../src/main.c **** 
+ 221              		.loc 1 73 0
+ 222 008e 274B     		ldr	r3, .L19+16
+ 223 0090 1978     		ldrb	r1, [r3]	@ zero_extendqisi2
+ 224 0092 4A1C     		adds	r2, r1, #1
+ 225 0094 1A70     		strb	r2, [r3]
+ 226 0096 0020     		movs	r0, #0
+ 227 0098 FFF7FEFF 		bl	MGPIO_voidTogglePin
+ 228              	.LVL16:
+ 229 009c CAE7     		b	.L8
+ 230              	.L16:
+  77:../src/main.c **** 			{
+ 231              		.loc 1 77 0 discriminator 1
+ 232 009e 234A     		ldr	r2, .L19+16
+ 233 00a0 1278     		ldrb	r2, [r2]	@ zero_extendqisi2
+ 234 00a2 072A     		cmp	r2, #7
+ 235 00a4 D0D9     		bls	.L9
+  79:../src/main.c **** 				mid_b=4;
+ 236              		.loc 1 79 0
+ 237 00a6 204A     		ldr	r2, .L19+12
+ 238 00a8 0321     		movs	r1, #3
+ 239 00aa 1170     		strb	r1, [r2]
+  80:../src/main.c **** 			}
+ 240              		.loc 1 80 0
+ 241 00ac 1F4A     		ldr	r2, .L19+16
+ 242 00ae 0421     		movs	r1, #4
+ 243 00b0 1170     		strb	r1, [r2]
+ 244 00b2 C9E7     		b	.L9
+ 245              	.L17:
+  84:../src/main.c **** 				MSYSTICK_voidSetDelay(500);
+ 246              		.loc 1 84 0
+ 247 00b4 FFF7FEFF 		bl	MSYSTICK_voidStopCounting
+ 248              	.LVL17:
+  85:../src/main.c **** 				MSYSTICK_voidStartCounting();
+ 249              		.loc 1 85 0
+ 250 00b8 4FF4FA70 		mov	r0, #500
+ 251 00bc FFF7FEFF 		bl	MSYSTICK_voidSetDelay
+ 252              	.LVL18:
+  86:../src/main.c **** 				MGPIO_voidTogglePin(GPIOA ,0);
+ 253              		.loc 1 86 0
+ 254 00c0 FFF7FEFF 		bl	MSYSTICK_voidStartCounting
+ 255              	.LVL19:
+  87:../src/main.c **** 				MGPIO_voidTogglePin(GPIOA ,1);
+ 256              		.loc 1 87 0
+ 257 00c4 0021     		movs	r1, #0
+ 258 00c6 0846     		mov	r0, r1
+ 259 00c8 FFF7FEFF 		bl	MGPIO_voidTogglePin
+ 260              	.LVL20:
+  88:../src/main.c **** 				MGPIO_voidTogglePin(GPIOA ,2);
+ 261              		.loc 1 88 0
+ 262 00cc 0121     		movs	r1, #1
+ 263 00ce 0020     		movs	r0, #0
+ 264 00d0 FFF7FEFF 		bl	MGPIO_voidTogglePin
+ 265              	.LVL21:
+  89:../src/main.c **** 				MGPIO_voidTogglePin(GPIOA ,3);
+ 266              		.loc 1 89 0
+ 267 00d4 0221     		movs	r1, #2
+ 268 00d6 0020     		movs	r0, #0
+ 269 00d8 FFF7FEFF 		bl	MGPIO_voidTogglePin
+ 270              	.LVL22:
+  90:../src/main.c **** 				MGPIO_voidTogglePin(GPIOA ,4);
+ 271              		.loc 1 90 0
+ 272 00dc 0321     		movs	r1, #3
+ 273 00de 0020     		movs	r0, #0
+ 274 00e0 FFF7FEFF 		bl	MGPIO_voidTogglePin
+ 275              	.LVL23:
+  91:../src/main.c **** 				MGPIO_voidTogglePin(GPIOA ,5);
+ 276              		.loc 1 91 0
+ 277 00e4 0421     		movs	r1, #4
+ 278 00e6 0020     		movs	r0, #0
+ 279 00e8 FFF7FEFF 		bl	MGPIO_voidTogglePin
+ 280              	.LVL24:
+  92:../src/main.c **** 				MGPIO_voidTogglePin(GPIOA ,6);
+ 281              		.loc 1 92 0
+ 282 00ec 0521     		movs	r1, #5
+ 283 00ee 0020     		movs	r0, #0
+ 284 00f0 FFF7FEFF 		bl	MGPIO_voidTogglePin
+ 285              	.LVL25:
+  93:../src/main.c **** 				MGPIO_voidTogglePin(GPIOA ,7);
+ 286              		.loc 1 93 0
+ 287 00f4 0621     		movs	r1, #6
+ 288 00f6 0020     		movs	r0, #0
+ 289 00f8 FFF7FEFF 		bl	MGPIO_voidTogglePin
+ 290              	.LVL26:
+  94:../src/main.c **** 			}
+ 291              		.loc 1 94 0
+ 292 00fc 0721     		movs	r1, #7
+ 293 00fe 0020     		movs	r0, #0
+ 294 0100 FFF7FEFF 		bl	MGPIO_voidTogglePin
+ 295              	.LVL27:
+ 296 0104 A4E7     		b	.L10
+ 297              	.L18:
+ 104:../src/main.c **** 				MSYSTICK_voidStopCounting();
+ 298              		.loc 1 104 0
+ 299 0106 054B     		ldr	r3, .L19
+ 300 0108 0022     		movs	r2, #0
+ 301 010a 1A70     		strb	r2, [r3]
+ 105:../src/main.c **** 				MSYSTICK_voidSetDelay(200);
+ 302              		.loc 1 105 0
+ 303 010c FFF7FEFF 		bl	MSYSTICK_voidStopCounting
+ 304              	.LVL28:
+ 106:../src/main.c **** 				MSYSTICK_voidStartCounting();
+ 305              		.loc 1 106 0
+ 306 0110 C820     		movs	r0, #200
+ 307 0112 FFF7FEFF 		bl	MSYSTICK_voidSetDelay
+ 308              	.LVL29:
+ 107:../src/main.c **** 			}
+ 309              		.loc 1 107 0
+ 310 0116 FFF7FEFF 		bl	MSYSTICK_voidStartCounting
+ 311              	.LVL30:
+ 312              		.loc 1 113 0
+ 313 011a 9DE7     		b	.L4
+ 314              	.L20:
+ 315              		.align	2
+ 316              	.L19:
+ 317 011c 00000000 		.word	.LANCHOR0
+ 318 0120 00000000 		.word	.LANCHOR1
+ 319 0124 00000000 		.word	.LANCHOR2
+ 320 0128 00000000 		.word	.LANCHOR3
+ 321 012c 00000000 		.word	.LANCHOR4
+ 322              		.cfi_endproc
+ 323              	.LFE1:
+ 325              		.section	.bss.flag.3684,"aw",%nobits
+ 326              		.set	.LANCHOR2,. + 0
+ 329              	flag.3684:
+ 330 0000 00       		.space	1
+ 331              		.section	.bss.i.3683,"aw",%nobits
+ 332              		.set	.LANCHOR1,. + 0
+ 335              	i.3683:
+ 336 0000 00       		.space	1
+ 337              		.section	.bss.scenario.3687,"aw",%nobits
+ 338              		.set	.LANCHOR0,. + 0
+ 341              	scenario.3687:
+ 342 0000 00       		.space	1
+ 343              		.section	.data.mid_a.3685,"aw",%progbits
+ 344              		.set	.LANCHOR3,. + 0
+ 347              	mid_a.3685:
+ 348 0000 03       		.byte	3
+ 349              		.section	.data.mid_b.3686,"aw",%progbits
+ 350              		.set	.LANCHOR4,. + 0
+ 353              	mid_b.3686:
+ 354 0000 04       		.byte	4
+ 355              		.text
+ 356              	.Letext0:
+ 357              		.file 2 "../include/STD_TYPES.h"
+ 358              		.file 3 "../include/GPIO_interface.h"
+ 359              		.file 4 "../include/SYSTIC_interface.h"
+ 360              		.file 5 "../include/RCC_interface.h"
+DEFINED SYMBOLS
+                            *ABS*:00000000 main.c
+C:\Users\Abdullah\AppData\Local\Temp\ccbEh5MV.s:16     .text.main:00000000 $t
+C:\Users\Abdullah\AppData\Local\Temp\ccbEh5MV.s:23     .text.main:00000000 main
+C:\Users\Abdullah\AppData\Local\Temp\ccbEh5MV.s:107    .text.SysTick_Handler:00000000 $t
+C:\Users\Abdullah\AppData\Local\Temp\ccbEh5MV.s:114    .text.SysTick_Handler:00000000 SysTick_Handler
+C:\Users\Abdullah\AppData\Local\Temp\ccbEh5MV.s:317    .text.SysTick_Handler:0000011c $d
+C:\Users\Abdullah\AppData\Local\Temp\ccbEh5MV.s:329    .bss.flag.3684:00000000 flag.3684
+C:\Users\Abdullah\AppData\Local\Temp\ccbEh5MV.s:330    .bss.flag.3684:00000000 $d
+C:\Users\Abdullah\AppData\Local\Temp\ccbEh5MV.s:335    .bss.i.3683:00000000 i.3683
+C:\Users\Abdullah\AppData\Local\Temp\ccbEh5MV.s:336    .bss.i.3683:00000000 $d
+C:\Users\Abdullah\AppData\Local\Temp\ccbEh5MV.s:341    .bss.scenario.3687:00000000 scenario.3687
+C:\Users\Abdullah\AppData\Local\Temp\ccbEh5MV.s:342    .bss.scenario.3687:00000000 $d
+C:\Users\Abdullah\AppData\Local\Temp\ccbEh5MV.s:347    .data.mid_a.3685:00000000 mid_a.3685
+C:\Users\Abdullah\AppData\Local\Temp\ccbEh5MV.s:353    .data.mid_b.3686:00000000 mid_b.3686
+                           .group:00000000 wm4.0.c450a18b2a29049e2cbb4137d58ca9b1
+                           .group:00000000 wm4.BIT_MATH.h.8.a629e8b5dbf225be1fcf00c2fe2d9c92
+                           .group:00000000 wm4.GPIO_interface.h.8.76f0652ab09f8e27af1e667c7c50fda7
+                           .group:00000000 wm4.NVIC_interface.h.7.f45f7e7e88089f7980f881f0eb72b886
+
+UNDEFINED SYMBOLS
+RCC_voidInitSysClock
+RCC_voidEnableClock
+MGPIO_voidSetPinDirection
+MSYSTICK_voidInit
+MSYSTICK_voidSetDelay
+MSYSTICK_voidStartCounting
+MGPIO_voidTogglePin
+MSYSTICK_voidStopCounting

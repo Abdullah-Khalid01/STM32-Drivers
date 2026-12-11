@@ -1,0 +1,344 @@
+   1              		.cpu cortex-m3
+   2              		.eabi_attribute 20, 1
+   3              		.eabi_attribute 21, 1
+   4              		.eabi_attribute 23, 3
+   5              		.eabi_attribute 24, 1
+   6              		.eabi_attribute 25, 1
+   7              		.eabi_attribute 26, 1
+   8              		.eabi_attribute 30, 1
+   9              		.eabi_attribute 34, 1
+  10              		.eabi_attribute 18, 4
+  11              		.file	"EXTI_program.c"
+  12              		.text
+  13              	.Ltext0:
+  14              		.cfi_sections	.debug_frame
+  15              		.section	.text.MEXTI_voidInit,"ax",%progbits
+  16              		.align	1
+  17              		.global	MEXTI_voidInit
+  18              		.syntax unified
+  19              		.thumb
+  20              		.thumb_func
+  21              		.fpu softvfp
+  23              	MEXTI_voidInit:
+  24              	.LFB0:
+  25              		.file 1 "../src/EXTI_program.c"
+   1:../src/EXTI_program.c **** /************************************************************************
+   2:../src/EXTI_program.c ****  *	 Date   : Mar 22, 2022
+   3:../src/EXTI_program.c ****  *   Author : Abdullah Khalid
+   4:../src/EXTI_program.c ****  * 	 Version: 01
+   5:../src/EXTI_program.c ****  ************************************************************************/
+   6:../src/EXTI_program.c ****  
+   7:../src/EXTI_program.c ****  #include "STD_TYPES.h"
+   8:../src/EXTI_program.c ****  #include "BIT_MATH.h"
+   9:../src/EXTI_program.c ****  
+  10:../src/EXTI_program.c ****  #include "EXTI_interface.h"
+  11:../src/EXTI_program.c ****  #include "EXTI_config.h"
+  12:../src/EXTI_program.c ****  #include "EXTI_private.h"
+  13:../src/EXTI_program.c ****  
+  14:../src/EXTI_program.c ****  void MEXTI_voidInit()
+  15:../src/EXTI_program.c ****  {
+  26              		.loc 1 15 0
+  27              		.cfi_startproc
+  28              		@ args = 0, pretend = 0, frame = 0
+  29              		@ frame_needed = 0, uses_anonymous_args = 0
+  30              		@ link register save eliminated.
+  16:../src/EXTI_program.c **** 	  #if   EXTI_MODE == RISING
+  17:../src/EXTI_program.c **** 	  SET_BIT(EXTI -> RTSR , EXTI_LINE);
+  18:../src/EXTI_program.c **** 	  #elif EXTI_MODE == FALLING
+  19:../src/EXTI_program.c **** 	  SET_BIT(EXTI -> FTSR , EXTI_LINE);
+  20:../src/EXTI_program.c **** 	  #elif EXTI_MODE == ON_CHANGE
+  21:../src/EXTI_program.c **** 	  SET_BIT(EXTI -> RTSR , EXTI_LINE);
+  31              		.loc 1 21 0
+  32 0000 054B     		ldr	r3, .L2
+  33 0002 9A68     		ldr	r2, [r3, #8]
+  34 0004 42F00102 		orr	r2, r2, #1
+  35 0008 9A60     		str	r2, [r3, #8]
+  22:../src/EXTI_program.c **** 	  SET_BIT(EXTI -> FTSR , EXTI_LINE);
+  36              		.loc 1 22 0
+  37 000a DA68     		ldr	r2, [r3, #12]
+  38 000c 42F00102 		orr	r2, r2, #1
+  39 0010 DA60     		str	r2, [r3, #12]
+  23:../src/EXTI_program.c **** 	  
+  24:../src/EXTI_program.c **** 	  #else
+  25:../src/EXTI_program.c **** 		  #error "Wrong Mode and Line Choics"
+  26:../src/EXTI_program.c **** 	  #endif
+  27:../src/EXTI_program.c **** 	  
+  28:../src/EXTI_program.c **** 	  /* Disable Interrupts */
+  29:../src/EXTI_program.c **** 	  EXTI -> IMR = 0;
+  40              		.loc 1 29 0
+  41 0012 0022     		movs	r2, #0
+  42 0014 1A60     		str	r2, [r3]
+  30:../src/EXTI_program.c ****  }
+  43              		.loc 1 30 0
+  44 0016 7047     		bx	lr
+  45              	.L3:
+  46              		.align	2
+  47              	.L2:
+  48 0018 00040140 		.word	1073808384
+  49              		.cfi_endproc
+  50              	.LFE0:
+  52              		.section	.text.MEXTI_voidEnableEXTI,"ax",%progbits
+  53              		.align	1
+  54              		.global	MEXTI_voidEnableEXTI
+  55              		.syntax unified
+  56              		.thumb
+  57              		.thumb_func
+  58              		.fpu softvfp
+  60              	MEXTI_voidEnableEXTI:
+  61              	.LFB1:
+  31:../src/EXTI_program.c ****  
+  32:../src/EXTI_program.c ****  void MEXTI_voidEnableEXTI(uint8 copy_uint8Line)
+  33:../src/EXTI_program.c ****  {
+  62              		.loc 1 33 0
+  63              		.cfi_startproc
+  64              		@ args = 0, pretend = 0, frame = 0
+  65              		@ frame_needed = 0, uses_anonymous_args = 0
+  66              		@ link register save eliminated.
+  67              	.LVL0:
+  34:../src/EXTI_program.c **** 	 SET_BIT(EXTI -> IMR , copy_uint8Line);
+  68              		.loc 1 34 0
+  69 0000 0349     		ldr	r1, .L5
+  70 0002 0B68     		ldr	r3, [r1]
+  71 0004 0122     		movs	r2, #1
+  72 0006 02FA00F0 		lsl	r0, r2, r0
+  73              	.LVL1:
+  74 000a 0343     		orrs	r3, r3, r0
+  75 000c 0B60     		str	r3, [r1]
+  35:../src/EXTI_program.c ****  }
+  76              		.loc 1 35 0
+  77 000e 7047     		bx	lr
+  78              	.L6:
+  79              		.align	2
+  80              	.L5:
+  81 0010 00040140 		.word	1073808384
+  82              		.cfi_endproc
+  83              	.LFE1:
+  85              		.section	.text.MEXTI_voidDisableEXTI,"ax",%progbits
+  86              		.align	1
+  87              		.global	MEXTI_voidDisableEXTI
+  88              		.syntax unified
+  89              		.thumb
+  90              		.thumb_func
+  91              		.fpu softvfp
+  93              	MEXTI_voidDisableEXTI:
+  94              	.LFB2:
+  36:../src/EXTI_program.c ****  
+  37:../src/EXTI_program.c ****  void MEXTI_voidDisableEXTI(uint8 copy_uint8Line)
+  38:../src/EXTI_program.c ****  {
+  95              		.loc 1 38 0
+  96              		.cfi_startproc
+  97              		@ args = 0, pretend = 0, frame = 0
+  98              		@ frame_needed = 0, uses_anonymous_args = 0
+  99              		@ link register save eliminated.
+ 100              	.LVL2:
+  39:../src/EXTI_program.c **** 	 CLR_BIT(EXTI -> IMR , copy_uint8Line);
+ 101              		.loc 1 39 0
+ 102 0000 0449     		ldr	r1, .L8
+ 103 0002 0B68     		ldr	r3, [r1]
+ 104 0004 0122     		movs	r2, #1
+ 105 0006 02FA00F0 		lsl	r0, r2, r0
+ 106              	.LVL3:
+ 107 000a 23EA0003 		bic	r3, r3, r0
+ 108 000e 0B60     		str	r3, [r1]
+  40:../src/EXTI_program.c ****  }
+ 109              		.loc 1 40 0
+ 110 0010 7047     		bx	lr
+ 111              	.L9:
+ 112 0012 00BF     		.align	2
+ 113              	.L8:
+ 114 0014 00040140 		.word	1073808384
+ 115              		.cfi_endproc
+ 116              	.LFE2:
+ 118              		.section	.text.MEXTI_voidSwTrig,"ax",%progbits
+ 119              		.align	1
+ 120              		.global	MEXTI_voidSwTrig
+ 121              		.syntax unified
+ 122              		.thumb
+ 123              		.thumb_func
+ 124              		.fpu softvfp
+ 126              	MEXTI_voidSwTrig:
+ 127              	.LFB3:
+  41:../src/EXTI_program.c ****  
+  42:../src/EXTI_program.c ****  void MEXTI_voidSwTrig(uint8 copy_uint8Line)
+  43:../src/EXTI_program.c ****  {
+ 128              		.loc 1 43 0
+ 129              		.cfi_startproc
+ 130              		@ args = 0, pretend = 0, frame = 0
+ 131              		@ frame_needed = 0, uses_anonymous_args = 0
+ 132              		@ link register save eliminated.
+ 133              	.LVL4:
+  44:../src/EXTI_program.c **** 	 SET_BIT(EXTI -> SWIER , copy_uint8Line);
+ 134              		.loc 1 44 0
+ 135 0000 0349     		ldr	r1, .L11
+ 136 0002 0B69     		ldr	r3, [r1, #16]
+ 137 0004 0122     		movs	r2, #1
+ 138 0006 02FA00F0 		lsl	r0, r2, r0
+ 139              	.LVL5:
+ 140 000a 0343     		orrs	r3, r3, r0
+ 141 000c 0B61     		str	r3, [r1, #16]
+  45:../src/EXTI_program.c ****  }
+ 142              		.loc 1 45 0
+ 143 000e 7047     		bx	lr
+ 144              	.L12:
+ 145              		.align	2
+ 146              	.L11:
+ 147 0010 00040140 		.word	1073808384
+ 148              		.cfi_endproc
+ 149              	.LFE3:
+ 151              		.section	.text.MEXTI_voidSetSignalLatch,"ax",%progbits
+ 152              		.align	1
+ 153              		.global	MEXTI_voidSetSignalLatch
+ 154              		.syntax unified
+ 155              		.thumb
+ 156              		.thumb_func
+ 157              		.fpu softvfp
+ 159              	MEXTI_voidSetSignalLatch:
+ 160              	.LFB4:
+  46:../src/EXTI_program.c ****  
+  47:../src/EXTI_program.c ****  void MEXTI_voidSetSignalLatch(uint8 copy_uint8Line , uint8 copy_uint8Mode)
+  48:../src/EXTI_program.c ****  {
+ 161              		.loc 1 48 0
+ 162              		.cfi_startproc
+ 163              		@ args = 0, pretend = 0, frame = 0
+ 164              		@ frame_needed = 0, uses_anonymous_args = 0
+ 165              		@ link register save eliminated.
+ 166              	.LVL6:
+  49:../src/EXTI_program.c **** 	 switch(copy_uint8Mode)
+ 167              		.loc 1 49 0
+ 168 0000 0129     		cmp	r1, #1
+ 169 0002 0BD0     		beq	.L15
+ 170 0004 11B1     		cbz	r1, .L16
+ 171 0006 0229     		cmp	r1, #2
+ 172 0008 10D0     		beq	.L17
+ 173 000a 7047     		bx	lr
+ 174              	.L16:
+  50:../src/EXTI_program.c **** 	 {
+  51:../src/EXTI_program.c **** 		 case RISING	:
+  52:../src/EXTI_program.c **** 		 SET_BIT(EXTI -> RTSR , copy_uint8Line); /* copy_uint8Line NOT EXTI_LINE */
+ 175              		.loc 1 52 0
+ 176 000c 0D49     		ldr	r1, .L18
+ 177              	.LVL7:
+ 178 000e 8B68     		ldr	r3, [r1, #8]
+ 179 0010 0122     		movs	r2, #1
+ 180 0012 02FA00F0 		lsl	r0, r2, r0
+ 181              	.LVL8:
+ 182 0016 1843     		orrs	r0, r0, r3
+ 183 0018 8860     		str	r0, [r1, #8]
+  53:../src/EXTI_program.c **** 		 break;
+ 184              		.loc 1 53 0
+ 185 001a 7047     		bx	lr
+ 186              	.LVL9:
+ 187              	.L15:
+  54:../src/EXTI_program.c **** 		 
+  55:../src/EXTI_program.c **** 		 case FALLING	:
+  56:../src/EXTI_program.c **** 		 SET_BIT(EXTI -> FTSR , copy_uint8Line);
+ 188              		.loc 1 56 0
+ 189 001c 0949     		ldr	r1, .L18
+ 190              	.LVL10:
+ 191 001e CB68     		ldr	r3, [r1, #12]
+ 192 0020 0122     		movs	r2, #1
+ 193 0022 02FA00F0 		lsl	r0, r2, r0
+ 194              	.LVL11:
+ 195 0026 1843     		orrs	r0, r0, r3
+ 196 0028 C860     		str	r0, [r1, #12]
+  57:../src/EXTI_program.c **** 		 break;
+ 197              		.loc 1 57 0
+ 198 002a 7047     		bx	lr
+ 199              	.LVL12:
+ 200              	.L17:
+  58:../src/EXTI_program.c **** 		 
+  59:../src/EXTI_program.c **** 		 case ON_CHANGE	:
+  60:../src/EXTI_program.c **** 		 SET_BIT(EXTI -> RTSR , copy_uint8Line);
+ 201              		.loc 1 60 0
+ 202 002c 054A     		ldr	r2, .L18
+ 203 002e 9168     		ldr	r1, [r2, #8]
+ 204              	.LVL13:
+ 205 0030 0123     		movs	r3, #1
+ 206 0032 03FA00F0 		lsl	r0, r3, r0
+ 207              	.LVL14:
+ 208 0036 0143     		orrs	r1, r1, r0
+ 209 0038 9160     		str	r1, [r2, #8]
+  61:../src/EXTI_program.c **** 		 SET_BIT(EXTI -> FTSR , copy_uint8Line);
+ 210              		.loc 1 61 0
+ 211 003a D368     		ldr	r3, [r2, #12]
+ 212 003c 1843     		orrs	r0, r0, r3
+ 213 003e D060     		str	r0, [r2, #12]
+  62:../src/EXTI_program.c **** 		 break;
+  63:../src/EXTI_program.c **** 		 
+  64:../src/EXTI_program.c **** 		 default: break;
+  65:../src/EXTI_program.c **** 	 }
+  66:../src/EXTI_program.c ****  }
+ 214              		.loc 1 66 0
+ 215 0040 7047     		bx	lr
+ 216              	.L19:
+ 217 0042 00BF     		.align	2
+ 218              	.L18:
+ 219 0044 00040140 		.word	1073808384
+ 220              		.cfi_endproc
+ 221              	.LFE4:
+ 223              		.section	.text.MEXTI_voidClearInterruptFlag,"ax",%progbits
+ 224              		.align	1
+ 225              		.global	MEXTI_voidClearInterruptFlag
+ 226              		.syntax unified
+ 227              		.thumb
+ 228              		.thumb_func
+ 229              		.fpu softvfp
+ 231              	MEXTI_voidClearInterruptFlag:
+ 232              	.LFB5:
+  67:../src/EXTI_program.c ****  void MEXTI_voidClearInterruptFlag(uint8 Copy_uint8EXTI)
+  68:../src/EXTI_program.c ****  {
+ 233              		.loc 1 68 0
+ 234              		.cfi_startproc
+ 235              		@ args = 0, pretend = 0, frame = 0
+ 236              		@ frame_needed = 0, uses_anonymous_args = 0
+ 237              		@ link register save eliminated.
+ 238              	.LVL15:
+  69:../src/EXTI_program.c **** 	 SET_BIT(EXTI ->PR,Copy_uint8EXTI);
+ 239              		.loc 1 69 0
+ 240 0000 0349     		ldr	r1, .L21
+ 241 0002 4B69     		ldr	r3, [r1, #20]
+ 242 0004 0122     		movs	r2, #1
+ 243 0006 02FA00F0 		lsl	r0, r2, r0
+ 244              	.LVL16:
+ 245 000a 0343     		orrs	r3, r3, r0
+ 246 000c 4B61     		str	r3, [r1, #20]
+  70:../src/EXTI_program.c ****  }
+ 247              		.loc 1 70 0
+ 248 000e 7047     		bx	lr
+ 249              	.L22:
+ 250              		.align	2
+ 251              	.L21:
+ 252 0010 00040140 		.word	1073808384
+ 253              		.cfi_endproc
+ 254              	.LFE5:
+ 256              		.text
+ 257              	.Letext0:
+ 258              		.file 2 "../include/STD_TYPES.h"
+ 259              		.file 3 "../include/EXTI_private.h"
+DEFINED SYMBOLS
+                            *ABS*:00000000 EXTI_program.c
+C:\Users\Abdullah\AppData\Local\Temp\ccGOftsD.s:16     .text.MEXTI_voidInit:00000000 $t
+C:\Users\Abdullah\AppData\Local\Temp\ccGOftsD.s:23     .text.MEXTI_voidInit:00000000 MEXTI_voidInit
+C:\Users\Abdullah\AppData\Local\Temp\ccGOftsD.s:48     .text.MEXTI_voidInit:00000018 $d
+C:\Users\Abdullah\AppData\Local\Temp\ccGOftsD.s:53     .text.MEXTI_voidEnableEXTI:00000000 $t
+C:\Users\Abdullah\AppData\Local\Temp\ccGOftsD.s:60     .text.MEXTI_voidEnableEXTI:00000000 MEXTI_voidEnableEXTI
+C:\Users\Abdullah\AppData\Local\Temp\ccGOftsD.s:81     .text.MEXTI_voidEnableEXTI:00000010 $d
+C:\Users\Abdullah\AppData\Local\Temp\ccGOftsD.s:86     .text.MEXTI_voidDisableEXTI:00000000 $t
+C:\Users\Abdullah\AppData\Local\Temp\ccGOftsD.s:93     .text.MEXTI_voidDisableEXTI:00000000 MEXTI_voidDisableEXTI
+C:\Users\Abdullah\AppData\Local\Temp\ccGOftsD.s:114    .text.MEXTI_voidDisableEXTI:00000014 $d
+C:\Users\Abdullah\AppData\Local\Temp\ccGOftsD.s:119    .text.MEXTI_voidSwTrig:00000000 $t
+C:\Users\Abdullah\AppData\Local\Temp\ccGOftsD.s:126    .text.MEXTI_voidSwTrig:00000000 MEXTI_voidSwTrig
+C:\Users\Abdullah\AppData\Local\Temp\ccGOftsD.s:147    .text.MEXTI_voidSwTrig:00000010 $d
+C:\Users\Abdullah\AppData\Local\Temp\ccGOftsD.s:152    .text.MEXTI_voidSetSignalLatch:00000000 $t
+C:\Users\Abdullah\AppData\Local\Temp\ccGOftsD.s:159    .text.MEXTI_voidSetSignalLatch:00000000 MEXTI_voidSetSignalLatch
+C:\Users\Abdullah\AppData\Local\Temp\ccGOftsD.s:219    .text.MEXTI_voidSetSignalLatch:00000044 $d
+C:\Users\Abdullah\AppData\Local\Temp\ccGOftsD.s:224    .text.MEXTI_voidClearInterruptFlag:00000000 $t
+C:\Users\Abdullah\AppData\Local\Temp\ccGOftsD.s:231    .text.MEXTI_voidClearInterruptFlag:00000000 MEXTI_voidClearInterruptFlag
+C:\Users\Abdullah\AppData\Local\Temp\ccGOftsD.s:252    .text.MEXTI_voidClearInterruptFlag:00000010 $d
+                           .group:00000000 wm4.0.c450a18b2a29049e2cbb4137d58ca9b1
+                           .group:00000000 wm4.BIT_MATH.h.8.a629e8b5dbf225be1fcf00c2fe2d9c92
+                           .group:00000000 wm4.EXTI_interface.h.8.59c940b8572da6f417c01a6a09628c29
+                           .group:00000000 wm4.EXTI_config.h.7.4e725dba09e150e4bca911a9ed14985a
+                           .group:00000000 wm4.EXTI_private.h.7.a5c55dd6ec712b1906e0320574576dff
+
+NO UNDEFINED SYMBOLS

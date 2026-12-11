@@ -1,0 +1,882 @@
+   1              		.cpu cortex-m3
+   2              		.eabi_attribute 20, 1
+   3              		.eabi_attribute 21, 1
+   4              		.eabi_attribute 23, 3
+   5              		.eabi_attribute 24, 1
+   6              		.eabi_attribute 25, 1
+   7              		.eabi_attribute 26, 1
+   8              		.eabi_attribute 30, 1
+   9              		.eabi_attribute 34, 1
+  10              		.eabi_attribute 18, 4
+  11              		.file	"GPIO_program.c"
+  12              		.text
+  13              	.Ltext0:
+  14              		.cfi_sections	.debug_frame
+  15              		.section	.text.MGPIO_voidWritePortValue,"ax",%progbits
+  16              		.align	1
+  17              		.global	MGPIO_voidWritePortValue
+  18              		.syntax unified
+  19              		.thumb
+  20              		.thumb_func
+  21              		.fpu softvfp
+  23              	MGPIO_voidWritePortValue:
+  24              	.LFB0:
+  25              		.file 1 "../src/GPIO_program.c"
+   1:../src/GPIO_program.c **** /************************************************/
+   2:../src/GPIO_program.c **** /* Author : Abdullah Khalid                    */
+   3:../src/GPIO_program.c **** /* Version: V03                               */
+   4:../src/GPIO_program.c **** /* Date   : 28 FEB 2022                      */
+   5:../src/GPIO_program.c **** /********************************************/
+   6:../src/GPIO_program.c **** 
+   7:../src/GPIO_program.c **** #include "STD_TYPES.h"
+   8:../src/GPIO_program.c **** #include "BIT_MATH.h"
+   9:../src/GPIO_program.c **** 
+  10:../src/GPIO_program.c **** #include "GPIO_interface.h"
+  11:../src/GPIO_program.c **** #include "GPIO_private.h"
+  12:../src/GPIO_program.c **** #include "GPIO_config.h"
+  13:../src/GPIO_program.c **** 
+  14:../src/GPIO_program.c **** void MGPIO_voidWritePortValue(uint8 copy_uint8PORT , uint16 copy_uint16Value)
+  15:../src/GPIO_program.c **** {
+  26              		.loc 1 15 0
+  27              		.cfi_startproc
+  28              		@ args = 0, pretend = 0, frame = 0
+  29              		@ frame_needed = 0, uses_anonymous_args = 0
+  30              		@ link register save eliminated.
+  31              	.LVL0:
+  16:../src/GPIO_program.c **** 	switch(copy_uint8PORT)
+  32              		.loc 1 16 0
+  33 0000 0128     		cmp	r0, #1
+  34 0002 06D0     		beq	.L3
+  35 0004 10B1     		cbz	r0, .L4
+  36 0006 0228     		cmp	r0, #2
+  37 0008 06D0     		beq	.L5
+  38 000a 7047     		bx	lr
+  39              	.L4:
+  17:../src/GPIO_program.c **** 	{
+  18:../src/GPIO_program.c **** 		case GPIOA:
+  19:../src/GPIO_program.c **** 			GPIOA_ODR = copy_uint16Value;
+  40              		.loc 1 19 0
+  41 000c 044B     		ldr	r3, .L6
+  42 000e 1960     		str	r1, [r3]
+  20:../src/GPIO_program.c **** 			break;
+  43              		.loc 1 20 0
+  44 0010 7047     		bx	lr
+  45              	.L3:
+  21:../src/GPIO_program.c **** 		case GPIOB:
+  22:../src/GPIO_program.c **** 			GPIOB_ODR = copy_uint16Value;
+  46              		.loc 1 22 0
+  47 0012 044B     		ldr	r3, .L6+4
+  48 0014 1960     		str	r1, [r3]
+  23:../src/GPIO_program.c **** 			break;
+  49              		.loc 1 23 0
+  50 0016 7047     		bx	lr
+  51              	.L5:
+  24:../src/GPIO_program.c **** 		case GPIOC:
+  25:../src/GPIO_program.c **** 			GPIOC_ODR = copy_uint16Value;
+  52              		.loc 1 25 0
+  53 0018 034B     		ldr	r3, .L6+8
+  54 001a 1960     		str	r1, [r3]
+  26:../src/GPIO_program.c **** 			break;
+  27:../src/GPIO_program.c **** 		default: break;
+  28:../src/GPIO_program.c **** 	}
+  29:../src/GPIO_program.c **** }
+  55              		.loc 1 29 0
+  56 001c 7047     		bx	lr
+  57              	.L7:
+  58 001e 00BF     		.align	2
+  59              	.L6:
+  60 0020 0C080140 		.word	1073809420
+  61 0024 0C0C0140 		.word	1073810444
+  62 0028 0C100140 		.word	1073811468
+  63              		.cfi_endproc
+  64              	.LFE0:
+  66              		.section	.text.MGPIO_voidSetPinDirection,"ax",%progbits
+  67              		.align	1
+  68              		.global	MGPIO_voidSetPinDirection
+  69              		.syntax unified
+  70              		.thumb
+  71              		.thumb_func
+  72              		.fpu softvfp
+  74              	MGPIO_voidSetPinDirection:
+  75              	.LFB1:
+  30:../src/GPIO_program.c **** 
+  31:../src/GPIO_program.c **** void MGPIO_voidSetPinDirection(uint8 copy_uint8PORT , uint8 copy_uint8PIN , uint8 copy_uint8MODE)
+  32:../src/GPIO_program.c **** {
+  76              		.loc 1 32 0
+  77              		.cfi_startproc
+  78              		@ args = 0, pretend = 0, frame = 0
+  79              		@ frame_needed = 0, uses_anonymous_args = 0
+  80              		@ link register save eliminated.
+  81              	.LVL1:
+  82 0000 10B4     		push	{r4}
+  83              		.cfi_def_cfa_offset 4
+  84              		.cfi_offset 4, -4
+  33:../src/GPIO_program.c **** 	switch (copy_uint8PORT)
+  85              		.loc 1 33 0
+  86 0002 0128     		cmp	r0, #1
+  87 0004 24D0     		beq	.L10
+  88 0006 18B1     		cbz	r0, .L11
+  89 0008 0228     		cmp	r0, #2
+  90 000a 41D0     		beq	.L12
+  91              	.LVL2:
+  92              	.L8:
+  34:../src/GPIO_program.c **** 	{
+  35:../src/GPIO_program.c **** 		case GPIOA:
+  36:../src/GPIO_program.c **** 				if(copy_uint8PIN <= 7)
+  37:../src/GPIO_program.c **** 				{
+  38:../src/GPIO_program.c **** 					GPIOA_CRL &= ~((0b1111) << (copy_uint8PIN * 4)); 			//RESET
+  39:../src/GPIO_program.c **** 					GPIOA_CRL |=  ((copy_uint8MODE) << (copy_uint8PIN * 4));	//SET MODE
+  40:../src/GPIO_program.c **** 				}
+  41:../src/GPIO_program.c **** 				
+  42:../src/GPIO_program.c **** 				else if(copy_uint8PIN <= 15)
+  43:../src/GPIO_program.c **** 				{
+  44:../src/GPIO_program.c **** 					copy_uint8PIN = copy_uint8PIN - 8;
+  45:../src/GPIO_program.c **** 					GPIOA_CRH &= ~((0b1111) << (copy_uint8PIN * 4)); 			//RESET
+  46:../src/GPIO_program.c **** 					GPIOA_CRH |=  ((copy_uint8MODE) << (copy_uint8PIN * 4));	//SET MODE
+  47:../src/GPIO_program.c **** 				}
+  48:../src/GPIO_program.c **** 				break;
+  49:../src/GPIO_program.c **** 		case GPIOB:
+  50:../src/GPIO_program.c **** 				if(copy_uint8PIN <= 7)
+  51:../src/GPIO_program.c **** 				{
+  52:../src/GPIO_program.c **** 					GPIOB_CRL &= ~((0b1111) << (copy_uint8PIN * 4)); 			//RESET
+  53:../src/GPIO_program.c **** 					GPIOB_CRL |=  ((copy_uint8MODE) << (copy_uint8PIN * 4));	//SET MODE
+  54:../src/GPIO_program.c **** 				}
+  55:../src/GPIO_program.c **** 				
+  56:../src/GPIO_program.c **** 				else if(copy_uint8PIN <= 15)
+  57:../src/GPIO_program.c **** 				{
+  58:../src/GPIO_program.c **** 					copy_uint8PIN = copy_uint8PIN - 8;
+  59:../src/GPIO_program.c **** 					GPIOB_CRH &= ~((0b1111) << (copy_uint8PIN * 4)); 			//RESET
+  60:../src/GPIO_program.c **** 					GPIOB_CRH |=  ((copy_uint8MODE) << (copy_uint8PIN * 4));	//SET MODE
+  61:../src/GPIO_program.c **** 				}
+  62:../src/GPIO_program.c **** 				break;
+  63:../src/GPIO_program.c **** 		case GPIOC:
+  64:../src/GPIO_program.c **** 				if(copy_uint8PIN <= 7)
+  65:../src/GPIO_program.c **** 				{
+  66:../src/GPIO_program.c **** 					GPIOC_CRL &= ~((0b1111) << (copy_uint8PIN * 4)); 			//RESET
+  67:../src/GPIO_program.c **** 					GPIOC_CRL |=  ((copy_uint8MODE) << (copy_uint8PIN * 4));	//SET MODE
+  68:../src/GPIO_program.c **** 				}
+  69:../src/GPIO_program.c **** 				
+  70:../src/GPIO_program.c **** 				else if(copy_uint8PIN <= 15)
+  71:../src/GPIO_program.c **** 				{
+  72:../src/GPIO_program.c **** 					copy_uint8PIN = copy_uint8PIN - 8;
+  73:../src/GPIO_program.c **** 					GPIOC_CRH &= ~((0b1111) << (copy_uint8PIN * 4)); 			//RESET
+  74:../src/GPIO_program.c **** 					GPIOC_CRH |=  ((copy_uint8MODE) << (copy_uint8PIN * 4));	//SET MODE
+  75:../src/GPIO_program.c **** 				}
+  76:../src/GPIO_program.c **** 				break;
+  77:../src/GPIO_program.c **** 				
+  78:../src/GPIO_program.c **** 				default: break;
+  79:../src/GPIO_program.c **** 	}
+  80:../src/GPIO_program.c **** }
+  93              		.loc 1 80 0
+  94 000c 10BC     		pop	{r4}
+  95              		.cfi_remember_state
+  96              		.cfi_restore 4
+  97              		.cfi_def_cfa_offset 0
+  98 000e 7047     		bx	lr
+  99              	.LVL3:
+ 100              	.L11:
+ 101              		.cfi_restore_state
+  36:../src/GPIO_program.c **** 				{
+ 102              		.loc 1 36 0
+ 103 0010 0729     		cmp	r1, #7
+ 104 0012 10D9     		bls	.L17
+  42:../src/GPIO_program.c **** 				{
+ 105              		.loc 1 42 0
+ 106 0014 0F29     		cmp	r1, #15
+ 107 0016 F9D8     		bhi	.L8
+  44:../src/GPIO_program.c **** 					GPIOA_CRH &= ~((0b1111) << (copy_uint8PIN * 4)); 			//RESET
+ 108              		.loc 1 44 0
+ 109 0018 A1F10804 		sub	r4, r1, #8
+ 110 001c E4B2     		uxtb	r4, r4
+ 111              	.LVL4:
+  45:../src/GPIO_program.c **** 					GPIOA_CRH |=  ((copy_uint8MODE) << (copy_uint8PIN * 4));	//SET MODE
+ 112              		.loc 1 45 0
+ 113 001e A400     		lsls	r4, r4, #2
+ 114              	.LVL5:
+ 115 0020 0F23     		movs	r3, #15
+ 116 0022 A340     		lsls	r3, r3, r4
+ 117 0024 2A48     		ldr	r0, .L20
+ 118              	.LVL6:
+ 119 0026 0168     		ldr	r1, [r0]
+ 120              	.LVL7:
+ 121 0028 21EA0303 		bic	r3, r1, r3
+  46:../src/GPIO_program.c **** 				}
+ 122              		.loc 1 46 0
+ 123 002c 02FA04F1 		lsl	r1, r2, r4
+ 124 0030 1943     		orrs	r1, r1, r3
+ 125 0032 0160     		str	r1, [r0]
+ 126 0034 EAE7     		b	.L8
+ 127              	.LVL8:
+ 128              	.L17:
+  38:../src/GPIO_program.c **** 					GPIOA_CRL |=  ((copy_uint8MODE) << (copy_uint8PIN * 4));	//SET MODE
+ 129              		.loc 1 38 0
+ 130 0036 8900     		lsls	r1, r1, #2
+ 131              	.LVL9:
+ 132 0038 0F23     		movs	r3, #15
+ 133 003a 03FA01F0 		lsl	r0, r3, r1
+ 134              	.LVL10:
+ 135 003e 254C     		ldr	r4, .L20+4
+ 136 0040 2368     		ldr	r3, [r4]
+ 137 0042 23EA0003 		bic	r3, r3, r0
+  39:../src/GPIO_program.c **** 				}
+ 138              		.loc 1 39 0
+ 139 0046 02FA01F1 		lsl	r1, r2, r1
+ 140 004a 1943     		orrs	r1, r1, r3
+ 141 004c 2160     		str	r1, [r4]
+ 142 004e DDE7     		b	.L8
+ 143              	.LVL11:
+ 144              	.L10:
+  50:../src/GPIO_program.c **** 				{
+ 145              		.loc 1 50 0
+ 146 0050 0729     		cmp	r1, #7
+ 147 0052 10D9     		bls	.L18
+  56:../src/GPIO_program.c **** 				{
+ 148              		.loc 1 56 0
+ 149 0054 0F29     		cmp	r1, #15
+ 150 0056 D9D8     		bhi	.L8
+  58:../src/GPIO_program.c **** 					GPIOB_CRH &= ~((0b1111) << (copy_uint8PIN * 4)); 			//RESET
+ 151              		.loc 1 58 0
+ 152 0058 A1F10800 		sub	r0, r1, #8
+ 153              	.LVL12:
+ 154 005c C0B2     		uxtb	r0, r0
+ 155              	.LVL13:
+  59:../src/GPIO_program.c **** 					GPIOB_CRH |=  ((copy_uint8MODE) << (copy_uint8PIN * 4));	//SET MODE
+ 156              		.loc 1 59 0
+ 157 005e 8000     		lsls	r0, r0, #2
+ 158              	.LVL14:
+ 159 0060 0F23     		movs	r3, #15
+ 160 0062 8340     		lsls	r3, r3, r0
+ 161 0064 1C4C     		ldr	r4, .L20+8
+ 162 0066 2168     		ldr	r1, [r4]
+ 163              	.LVL15:
+ 164 0068 21EA0303 		bic	r3, r1, r3
+  60:../src/GPIO_program.c **** 				}
+ 165              		.loc 1 60 0
+ 166 006c 02FA00F1 		lsl	r1, r2, r0
+ 167 0070 1943     		orrs	r1, r1, r3
+ 168 0072 2160     		str	r1, [r4]
+ 169 0074 CAE7     		b	.L8
+ 170              	.LVL16:
+ 171              	.L18:
+  52:../src/GPIO_program.c **** 					GPIOB_CRL |=  ((copy_uint8MODE) << (copy_uint8PIN * 4));	//SET MODE
+ 172              		.loc 1 52 0
+ 173 0076 8900     		lsls	r1, r1, #2
+ 174              	.LVL17:
+ 175 0078 0F23     		movs	r3, #15
+ 176 007a 03FA01F0 		lsl	r0, r3, r1
+ 177              	.LVL18:
+ 178 007e 174C     		ldr	r4, .L20+12
+ 179 0080 2368     		ldr	r3, [r4]
+ 180 0082 23EA0003 		bic	r3, r3, r0
+  53:../src/GPIO_program.c **** 				}
+ 181              		.loc 1 53 0
+ 182 0086 02FA01F1 		lsl	r1, r2, r1
+ 183 008a 1943     		orrs	r1, r1, r3
+ 184 008c 2160     		str	r1, [r4]
+ 185 008e BDE7     		b	.L8
+ 186              	.LVL19:
+ 187              	.L12:
+  64:../src/GPIO_program.c **** 				{
+ 188              		.loc 1 64 0
+ 189 0090 0729     		cmp	r1, #7
+ 190 0092 10D9     		bls	.L19
+  70:../src/GPIO_program.c **** 				{
+ 191              		.loc 1 70 0
+ 192 0094 0F29     		cmp	r1, #15
+ 193 0096 B9D8     		bhi	.L8
+  72:../src/GPIO_program.c **** 					GPIOC_CRH &= ~((0b1111) << (copy_uint8PIN * 4)); 			//RESET
+ 194              		.loc 1 72 0
+ 195 0098 A1F10803 		sub	r3, r1, #8
+ 196 009c DBB2     		uxtb	r3, r3
+ 197              	.LVL20:
+  73:../src/GPIO_program.c **** 					GPIOC_CRH |=  ((copy_uint8MODE) << (copy_uint8PIN * 4));	//SET MODE
+ 198              		.loc 1 73 0
+ 199 009e 9B00     		lsls	r3, r3, #2
+ 200              	.LVL21:
+ 201 00a0 0F20     		movs	r0, #15
+ 202              	.LVL22:
+ 203 00a2 9840     		lsls	r0, r0, r3
+ 204 00a4 0E4C     		ldr	r4, .L20+16
+ 205 00a6 2168     		ldr	r1, [r4]
+ 206              	.LVL23:
+ 207 00a8 21EA0000 		bic	r0, r1, r0
+  74:../src/GPIO_program.c **** 				}
+ 208              		.loc 1 74 0
+ 209 00ac 02FA03F1 		lsl	r1, r2, r3
+ 210 00b0 0143     		orrs	r1, r1, r0
+ 211 00b2 2160     		str	r1, [r4]
+ 212              		.loc 1 80 0
+ 213 00b4 AAE7     		b	.L8
+ 214              	.LVL24:
+ 215              	.L19:
+  66:../src/GPIO_program.c **** 					GPIOC_CRL |=  ((copy_uint8MODE) << (copy_uint8PIN * 4));	//SET MODE
+ 216              		.loc 1 66 0
+ 217 00b6 8900     		lsls	r1, r1, #2
+ 218              	.LVL25:
+ 219 00b8 0F23     		movs	r3, #15
+ 220 00ba 03FA01F0 		lsl	r0, r3, r1
+ 221              	.LVL26:
+ 222 00be 094C     		ldr	r4, .L20+20
+ 223 00c0 2368     		ldr	r3, [r4]
+ 224 00c2 23EA0003 		bic	r3, r3, r0
+  67:../src/GPIO_program.c **** 				}
+ 225              		.loc 1 67 0
+ 226 00c6 02FA01F1 		lsl	r1, r2, r1
+ 227 00ca 1943     		orrs	r1, r1, r3
+ 228 00cc 2160     		str	r1, [r4]
+ 229 00ce 9DE7     		b	.L8
+ 230              	.L21:
+ 231              		.align	2
+ 232              	.L20:
+ 233 00d0 04080140 		.word	1073809412
+ 234 00d4 00080140 		.word	1073809408
+ 235 00d8 040C0140 		.word	1073810436
+ 236 00dc 000C0140 		.word	1073810432
+ 237 00e0 04100140 		.word	1073811460
+ 238 00e4 00100140 		.word	1073811456
+ 239              		.cfi_endproc
+ 240              	.LFE1:
+ 242              		.section	.text.MGPIO_voidSetPinValue,"ax",%progbits
+ 243              		.align	1
+ 244              		.global	MGPIO_voidSetPinValue
+ 245              		.syntax unified
+ 246              		.thumb
+ 247              		.thumb_func
+ 248              		.fpu softvfp
+ 250              	MGPIO_voidSetPinValue:
+ 251              	.LFB2:
+  81:../src/GPIO_program.c **** void MGPIO_voidSetPinValue(uint8 copy_uint8PORT , uint8 copy_uint8PIN , uint8 copy_uint8Value)
+  82:../src/GPIO_program.c **** {
+ 252              		.loc 1 82 0
+ 253              		.cfi_startproc
+ 254              		@ args = 0, pretend = 0, frame = 0
+ 255              		@ frame_needed = 0, uses_anonymous_args = 0
+ 256              		@ link register save eliminated.
+ 257              	.LVL27:
+  83:../src/GPIO_program.c **** 	switch (copy_uint8PORT)
+ 258              		.loc 1 83 0
+ 259 0000 0128     		cmp	r0, #1
+ 260 0002 16D0     		beq	.L24
+ 261 0004 10B1     		cbz	r0, .L25
+ 262 0006 0228     		cmp	r0, #2
+ 263 0008 26D0     		beq	.L26
+ 264 000a 7047     		bx	lr
+ 265              	.L25:
+  84:../src/GPIO_program.c **** 	{
+  85:../src/GPIO_program.c **** 		case GPIOA:
+  86:../src/GPIO_program.c **** 				if(copy_uint8Value == GPIO_HIGH && copy_uint8PIN <=15)
+ 266              		.loc 1 86 0
+ 267 000c 012A     		cmp	r2, #1
+ 268 000e 08D0     		beq	.L30
+ 269              	.L27:
+  87:../src/GPIO_program.c **** 				{
+  88:../src/GPIO_program.c **** 					GPIOA_BSR = (1 << copy_uint8PIN);
+  89:../src/GPIO_program.c **** 				}
+  90:../src/GPIO_program.c **** 				else if(copy_uint8Value == GPIO_LOW && copy_uint8PIN <=15)
+ 270              		.loc 1 90 0
+ 271 0010 62BB     		cbnz	r2, .L22
+ 272              		.loc 1 90 0 is_stmt 0 discriminator 1
+ 273 0012 0F29     		cmp	r1, #15
+ 274 0014 2AD8     		bhi	.L22
+  91:../src/GPIO_program.c **** 				{
+  92:../src/GPIO_program.c **** 					GPIOA_BRR = (1 << copy_uint8PIN );
+ 275              		.loc 1 92 0 is_stmt 1
+ 276 0016 0123     		movs	r3, #1
+ 277 0018 03FA01F1 		lsl	r1, r3, r1
+ 278              	.LVL28:
+ 279 001c 184B     		ldr	r3, .L33
+ 280 001e 1960     		str	r1, [r3]
+ 281 0020 7047     		bx	lr
+ 282              	.LVL29:
+ 283              	.L30:
+  86:../src/GPIO_program.c **** 				{
+ 284              		.loc 1 86 0 discriminator 1
+ 285 0022 0F29     		cmp	r1, #15
+ 286 0024 F4D8     		bhi	.L27
+  88:../src/GPIO_program.c **** 				}
+ 287              		.loc 1 88 0
+ 288 0026 0123     		movs	r3, #1
+ 289 0028 03FA01F1 		lsl	r1, r3, r1
+ 290              	.LVL30:
+ 291 002c 154B     		ldr	r3, .L33+4
+ 292 002e 1960     		str	r1, [r3]
+ 293 0030 7047     		bx	lr
+ 294              	.LVL31:
+ 295              	.L24:
+  93:../src/GPIO_program.c **** 				}
+  94:../src/GPIO_program.c **** 				break;
+  95:../src/GPIO_program.c **** 		case GPIOB:
+  96:../src/GPIO_program.c **** 				if(copy_uint8Value == GPIO_HIGH && copy_uint8PIN <=15)
+ 296              		.loc 1 96 0
+ 297 0032 012A     		cmp	r2, #1
+ 298 0034 08D0     		beq	.L31
+ 299              	.L28:
+  97:../src/GPIO_program.c **** 				{
+  98:../src/GPIO_program.c **** 					GPIOB_BSR = (1 << copy_uint8PIN);
+  99:../src/GPIO_program.c **** 				}
+ 100:../src/GPIO_program.c **** 				else if(copy_uint8Value == GPIO_LOW && copy_uint8PIN <=15)
+ 300              		.loc 1 100 0
+ 301 0036 CAB9     		cbnz	r2, .L22
+ 302              		.loc 1 100 0 is_stmt 0 discriminator 1
+ 303 0038 0F29     		cmp	r1, #15
+ 304 003a 17D8     		bhi	.L22
+ 101:../src/GPIO_program.c **** 				{
+ 102:../src/GPIO_program.c **** 					GPIOB_BRR = (1 << copy_uint8PIN );
+ 305              		.loc 1 102 0 is_stmt 1
+ 306 003c 0123     		movs	r3, #1
+ 307 003e 03FA01F1 		lsl	r1, r3, r1
+ 308              	.LVL32:
+ 309 0042 114B     		ldr	r3, .L33+8
+ 310 0044 1960     		str	r1, [r3]
+ 311 0046 7047     		bx	lr
+ 312              	.LVL33:
+ 313              	.L31:
+  96:../src/GPIO_program.c **** 				{
+ 314              		.loc 1 96 0 discriminator 1
+ 315 0048 0F29     		cmp	r1, #15
+ 316 004a F4D8     		bhi	.L28
+  98:../src/GPIO_program.c **** 				}
+ 317              		.loc 1 98 0
+ 318 004c 0123     		movs	r3, #1
+ 319 004e 03FA01F1 		lsl	r1, r3, r1
+ 320              	.LVL34:
+ 321 0052 0E4B     		ldr	r3, .L33+12
+ 322 0054 1960     		str	r1, [r3]
+ 323 0056 7047     		bx	lr
+ 324              	.LVL35:
+ 325              	.L26:
+ 103:../src/GPIO_program.c **** 				}
+ 104:../src/GPIO_program.c **** 				break;
+ 105:../src/GPIO_program.c **** 		case GPIOC:
+ 106:../src/GPIO_program.c **** 				if(copy_uint8Value == GPIO_HIGH && copy_uint8PIN <=15)
+ 326              		.loc 1 106 0
+ 327 0058 012A     		cmp	r2, #1
+ 328 005a 08D0     		beq	.L32
+ 329              	.L29:
+ 107:../src/GPIO_program.c **** 				{
+ 108:../src/GPIO_program.c **** 					GPIOC_BSR = (1 << copy_uint8PIN);
+ 109:../src/GPIO_program.c **** 				}
+ 110:../src/GPIO_program.c **** 				else if(copy_uint8Value == GPIO_LOW && copy_uint8PIN <=15)
+ 330              		.loc 1 110 0
+ 331 005c 32B9     		cbnz	r2, .L22
+ 332              		.loc 1 110 0 is_stmt 0 discriminator 1
+ 333 005e 0F29     		cmp	r1, #15
+ 334 0060 04D8     		bhi	.L22
+ 111:../src/GPIO_program.c **** 				{
+ 112:../src/GPIO_program.c **** 					GPIOC_BRR = (1 << copy_uint8PIN );
+ 335              		.loc 1 112 0 is_stmt 1
+ 336 0062 0123     		movs	r3, #1
+ 337 0064 03FA01F1 		lsl	r1, r3, r1
+ 338              	.LVL36:
+ 339 0068 094B     		ldr	r3, .L33+16
+ 340 006a 1960     		str	r1, [r3]
+ 341              	.L22:
+ 113:../src/GPIO_program.c **** 				}
+ 114:../src/GPIO_program.c **** 				break;	
+ 115:../src/GPIO_program.c **** 				
+ 116:../src/GPIO_program.c **** 				default: break;
+ 117:../src/GPIO_program.c **** 	}			
+ 118:../src/GPIO_program.c **** }
+ 342              		.loc 1 118 0
+ 343 006c 7047     		bx	lr
+ 344              	.LVL37:
+ 345              	.L32:
+ 106:../src/GPIO_program.c **** 				{
+ 346              		.loc 1 106 0 discriminator 1
+ 347 006e 0F29     		cmp	r1, #15
+ 348 0070 F4D8     		bhi	.L29
+ 108:../src/GPIO_program.c **** 				}
+ 349              		.loc 1 108 0
+ 350 0072 0123     		movs	r3, #1
+ 351 0074 03FA01F1 		lsl	r1, r3, r1
+ 352              	.LVL38:
+ 353 0078 064B     		ldr	r3, .L33+20
+ 354 007a 1960     		str	r1, [r3]
+ 355 007c 7047     		bx	lr
+ 356              	.L34:
+ 357 007e 00BF     		.align	2
+ 358              	.L33:
+ 359 0080 14080140 		.word	1073809428
+ 360 0084 10080140 		.word	1073809424
+ 361 0088 140C0140 		.word	1073810452
+ 362 008c 100C0140 		.word	1073810448
+ 363 0090 14100140 		.word	1073811476
+ 364 0094 10100140 		.word	1073811472
+ 365              		.cfi_endproc
+ 366              	.LFE2:
+ 368              		.section	.text.MGPIO_voidGetPinValue,"ax",%progbits
+ 369              		.align	1
+ 370              		.global	MGPIO_voidGetPinValue
+ 371              		.syntax unified
+ 372              		.thumb
+ 373              		.thumb_func
+ 374              		.fpu softvfp
+ 376              	MGPIO_voidGetPinValue:
+ 377              	.LFB3:
+ 119:../src/GPIO_program.c **** 
+ 120:../src/GPIO_program.c **** uint8 MGPIO_voidGetPinValue(uint8 copy_uint8PORT , uint8 copy_uint8PIN)
+ 121:../src/GPIO_program.c **** {
+ 378              		.loc 1 121 0
+ 379              		.cfi_startproc
+ 380              		@ args = 0, pretend = 0, frame = 0
+ 381              		@ frame_needed = 0, uses_anonymous_args = 0
+ 382              		@ link register save eliminated.
+ 383              	.LVL39:
+ 122:../src/GPIO_program.c **** 	uint8 LOC_uint8Result=0;
+ 123:../src/GPIO_program.c **** 	switch(copy_uint8PORT)
+ 384              		.loc 1 123 0
+ 385 0000 0128     		cmp	r0, #1
+ 386 0002 0AD0     		beq	.L37
+ 387 0004 18B1     		cbz	r0, .L38
+ 388 0006 0228     		cmp	r0, #2
+ 389 0008 0DD0     		beq	.L39
+ 122:../src/GPIO_program.c **** 	uint8 LOC_uint8Result=0;
+ 390              		.loc 1 122 0
+ 391 000a 0020     		movs	r0, #0
+ 392              	.LVL40:
+ 124:../src/GPIO_program.c **** 	{
+ 125:../src/GPIO_program.c **** 	case GPIOA:
+ 126:../src/GPIO_program.c **** 				LOC_uint8Result = GET_BIT(GPIOA_IDR , copy_uint8PIN);
+ 127:../src/GPIO_program.c **** 				break;
+ 128:../src/GPIO_program.c **** 	case GPIOB:
+ 129:../src/GPIO_program.c **** 				LOC_uint8Result = GET_BIT(GPIOB_IDR , copy_uint8PIN);
+ 130:../src/GPIO_program.c **** 				break;
+ 131:../src/GPIO_program.c **** 	case GPIOC:
+ 132:../src/GPIO_program.c **** 				LOC_uint8Result = GET_BIT(GPIOC_IDR , copy_uint8PIN);
+ 133:../src/GPIO_program.c **** 				break;
+ 134:../src/GPIO_program.c **** 
+ 135:../src/GPIO_program.c **** 	default:    break;
+ 136:../src/GPIO_program.c **** 	}
+ 137:../src/GPIO_program.c **** 				return LOC_uint8Result;
+ 138:../src/GPIO_program.c **** }
+ 393              		.loc 1 138 0
+ 394 000c 7047     		bx	lr
+ 395              	.LVL41:
+ 396              	.L38:
+ 126:../src/GPIO_program.c **** 				break;
+ 397              		.loc 1 126 0
+ 398 000e 094B     		ldr	r3, .L42
+ 399 0010 1868     		ldr	r0, [r3]
+ 400              	.LVL42:
+ 401 0012 C840     		lsrs	r0, r0, r1
+ 402 0014 00F00100 		and	r0, r0, #1
+ 403              	.LVL43:
+ 127:../src/GPIO_program.c **** 	case GPIOB:
+ 404              		.loc 1 127 0
+ 405 0018 7047     		bx	lr
+ 406              	.LVL44:
+ 407              	.L37:
+ 129:../src/GPIO_program.c **** 				break;
+ 408              		.loc 1 129 0
+ 409 001a 074B     		ldr	r3, .L42+4
+ 410 001c 1868     		ldr	r0, [r3]
+ 411              	.LVL45:
+ 412 001e C840     		lsrs	r0, r0, r1
+ 413 0020 00F00100 		and	r0, r0, #1
+ 414              	.LVL46:
+ 130:../src/GPIO_program.c **** 	case GPIOC:
+ 415              		.loc 1 130 0
+ 416 0024 7047     		bx	lr
+ 417              	.LVL47:
+ 418              	.L39:
+ 132:../src/GPIO_program.c **** 				break;
+ 419              		.loc 1 132 0
+ 420 0026 054B     		ldr	r3, .L42+8
+ 421 0028 1868     		ldr	r0, [r3]
+ 422              	.LVL48:
+ 423 002a C840     		lsrs	r0, r0, r1
+ 424 002c 00F00100 		and	r0, r0, #1
+ 425              	.LVL49:
+ 133:../src/GPIO_program.c **** 
+ 426              		.loc 1 133 0
+ 427 0030 7047     		bx	lr
+ 428              	.L43:
+ 429 0032 00BF     		.align	2
+ 430              	.L42:
+ 431 0034 08080140 		.word	1073809416
+ 432 0038 080C0140 		.word	1073810440
+ 433 003c 08100140 		.word	1073811464
+ 434              		.cfi_endproc
+ 435              	.LFE3:
+ 437              		.section	.text.MGPIO_voidTogglePin,"ax",%progbits
+ 438              		.align	1
+ 439              		.global	MGPIO_voidTogglePin
+ 440              		.syntax unified
+ 441              		.thumb
+ 442              		.thumb_func
+ 443              		.fpu softvfp
+ 445              	MGPIO_voidTogglePin:
+ 446              	.LFB4:
+ 139:../src/GPIO_program.c **** 
+ 140:../src/GPIO_program.c **** void MGPIO_voidTogglePin(uint8 Copy_uint8Port , uint8 Copy_uint8Pin)
+ 141:../src/GPIO_program.c **** {
+ 447              		.loc 1 141 0
+ 448              		.cfi_startproc
+ 449              		@ args = 0, pretend = 0, frame = 0
+ 450              		@ frame_needed = 0, uses_anonymous_args = 0
+ 451              		@ link register save eliminated.
+ 452              	.LVL50:
+ 142:../src/GPIO_program.c **** 	switch(Copy_uint8Port)
+ 453              		.loc 1 142 0
+ 454 0000 0128     		cmp	r0, #1
+ 455 0002 0BD0     		beq	.L46
+ 456 0004 10B1     		cbz	r0, .L47
+ 457 0006 0228     		cmp	r0, #2
+ 458 0008 10D0     		beq	.L48
+ 459 000a 7047     		bx	lr
+ 460              	.L47:
+ 143:../src/GPIO_program.c **** 	{
+ 144:../src/GPIO_program.c **** 	case GPIOA:
+ 145:../src/GPIO_program.c **** 		TOG_BIT(GPIOA_ODR,Copy_uint8Pin);
+ 461              		.loc 1 145 0
+ 462 000c 0123     		movs	r3, #1
+ 463 000e 03FA01F1 		lsl	r1, r3, r1
+ 464              	.LVL51:
+ 465 0012 0A4A     		ldr	r2, .L49
+ 466 0014 1368     		ldr	r3, [r2]
+ 467 0016 4B40     		eors	r3, r3, r1
+ 468 0018 1360     		str	r3, [r2]
+ 146:../src/GPIO_program.c **** 		break;
+ 469              		.loc 1 146 0
+ 470 001a 7047     		bx	lr
+ 471              	.LVL52:
+ 472              	.L46:
+ 147:../src/GPIO_program.c **** 	case GPIOB:
+ 148:../src/GPIO_program.c **** 		TOG_BIT(GPIOB_ODR,Copy_uint8Pin);
+ 473              		.loc 1 148 0
+ 474 001c 0123     		movs	r3, #1
+ 475 001e 03FA01F1 		lsl	r1, r3, r1
+ 476              	.LVL53:
+ 477 0022 074A     		ldr	r2, .L49+4
+ 478 0024 1368     		ldr	r3, [r2]
+ 479 0026 4B40     		eors	r3, r3, r1
+ 480 0028 1360     		str	r3, [r2]
+ 149:../src/GPIO_program.c **** 		break;
+ 481              		.loc 1 149 0
+ 482 002a 7047     		bx	lr
+ 483              	.LVL54:
+ 484              	.L48:
+ 150:../src/GPIO_program.c **** 	case GPIOC:
+ 151:../src/GPIO_program.c **** 		TOG_BIT(GPIOC_ODR,Copy_uint8Pin);
+ 485              		.loc 1 151 0
+ 486 002c 0123     		movs	r3, #1
+ 487 002e 03FA01F1 		lsl	r1, r3, r1
+ 488              	.LVL55:
+ 489 0032 044A     		ldr	r2, .L49+8
+ 490 0034 1368     		ldr	r3, [r2]
+ 491 0036 4B40     		eors	r3, r3, r1
+ 492 0038 1360     		str	r3, [r2]
+ 152:../src/GPIO_program.c **** 		break;
+ 153:../src/GPIO_program.c **** 
+ 154:../src/GPIO_program.c **** 	default: break;
+ 155:../src/GPIO_program.c **** 	}
+ 156:../src/GPIO_program.c **** }
+ 493              		.loc 1 156 0
+ 494 003a 7047     		bx	lr
+ 495              	.L50:
+ 496              		.align	2
+ 497              	.L49:
+ 498 003c 0C080140 		.word	1073809420
+ 499 0040 0C0C0140 		.word	1073810444
+ 500 0044 0C100140 		.word	1073811468
+ 501              		.cfi_endproc
+ 502              	.LFE4:
+ 504              		.section	.text.MGPIO_voidLockPin,"ax",%progbits
+ 505              		.align	1
+ 506              		.global	MGPIO_voidLockPin
+ 507              		.syntax unified
+ 508              		.thumb
+ 509              		.thumb_func
+ 510              		.fpu softvfp
+ 512              	MGPIO_voidLockPin:
+ 513              	.LFB5:
+ 157:../src/GPIO_program.c **** 
+ 158:../src/GPIO_program.c **** void MGPIO_voidLockPin(uint8 copy_uint8PORT , uint8 copy_uint8Pin , uint8 copy_uint8PinStatus)
+ 159:../src/GPIO_program.c **** {
+ 514              		.loc 1 159 0
+ 515              		.cfi_startproc
+ 516              		@ args = 0, pretend = 0, frame = 0
+ 517              		@ frame_needed = 0, uses_anonymous_args = 0
+ 518              		@ link register save eliminated.
+ 519              	.LVL56:
+ 520 0000 10B4     		push	{r4}
+ 521              		.cfi_def_cfa_offset 4
+ 522              		.cfi_offset 4, -4
+ 160:../src/GPIO_program.c **** 	switch (copy_uint8PORT)
+ 523              		.loc 1 160 0
+ 524 0002 0128     		cmp	r0, #1
+ 525 0004 17D0     		beq	.L53
+ 526 0006 18B1     		cbz	r0, .L54
+ 527 0008 0228     		cmp	r0, #2
+ 528 000a 27D0     		beq	.L55
+ 529              	.LVL57:
+ 530              	.L51:
+ 161:../src/GPIO_program.c **** 	{
+ 162:../src/GPIO_program.c **** 		case GPIOA:
+ 163:../src/GPIO_program.c **** 		if (copy_uint8PinStatus == LOCK_PIN)
+ 164:../src/GPIO_program.c **** 		{
+ 165:../src/GPIO_program.c **** 			SET_BIT(GPIOA_LCK, copy_uint8Pin);
+ 166:../src/GPIO_program.c **** 		}
+ 167:../src/GPIO_program.c **** 		if(copy_uint8PinStatus == UNLOCK_PIN)
+ 168:../src/GPIO_program.c **** 		{
+ 169:../src/GPIO_program.c **** 			CLR_BIT(GPIOA_LCK, copy_uint8Pin);	
+ 170:../src/GPIO_program.c **** 		}
+ 171:../src/GPIO_program.c **** 		break;
+ 172:../src/GPIO_program.c **** 		case GPIOB:
+ 173:../src/GPIO_program.c **** 		if (copy_uint8PinStatus == LOCK_PIN)
+ 174:../src/GPIO_program.c **** 		{
+ 175:../src/GPIO_program.c **** 			SET_BIT(GPIOB_LCK, copy_uint8Pin);
+ 176:../src/GPIO_program.c **** 		}
+ 177:../src/GPIO_program.c **** 		if(copy_uint8PinStatus == UNLOCK_PIN)
+ 178:../src/GPIO_program.c **** 		{
+ 179:../src/GPIO_program.c **** 			CLR_BIT(GPIOB_LCK, copy_uint8Pin);	
+ 180:../src/GPIO_program.c **** 		}
+ 181:../src/GPIO_program.c **** 		break;
+ 182:../src/GPIO_program.c **** 		case GPIOC:
+ 183:../src/GPIO_program.c **** 		if (copy_uint8PinStatus == LOCK_PIN)
+ 184:../src/GPIO_program.c **** 		{
+ 185:../src/GPIO_program.c **** 			SET_BIT(GPIOC_LCK, copy_uint8Pin);
+ 186:../src/GPIO_program.c **** 		}
+ 187:../src/GPIO_program.c **** 		if(copy_uint8PinStatus == UNLOCK_PIN)
+ 188:../src/GPIO_program.c **** 		{
+ 189:../src/GPIO_program.c **** 			CLR_BIT(GPIOC_LCK, copy_uint8Pin);	
+ 190:../src/GPIO_program.c **** 		}
+ 191:../src/GPIO_program.c **** 		break;
+ 192:../src/GPIO_program.c **** 		default: break;
+ 193:../src/GPIO_program.c **** 	}
+ 194:../src/GPIO_program.c **** }
+ 531              		.loc 1 194 0
+ 532 000c 10BC     		pop	{r4}
+ 533              		.cfi_remember_state
+ 534              		.cfi_restore 4
+ 535              		.cfi_def_cfa_offset 0
+ 536 000e 7047     		bx	lr
+ 537              	.LVL58:
+ 538              	.L54:
+ 539              		.cfi_restore_state
+ 163:../src/GPIO_program.c **** 		{
+ 540              		.loc 1 163 0
+ 541 0010 32B9     		cbnz	r2, .L56
+ 165:../src/GPIO_program.c **** 		}
+ 542              		.loc 1 165 0
+ 543 0012 0123     		movs	r3, #1
+ 544 0014 03FA01F0 		lsl	r0, r3, r1
+ 545              	.LVL59:
+ 546 0018 1A4C     		ldr	r4, .L60
+ 547 001a 2368     		ldr	r3, [r4]
+ 548 001c 0343     		orrs	r3, r3, r0
+ 549 001e 2360     		str	r3, [r4]
+ 550              	.L56:
+ 167:../src/GPIO_program.c **** 		{
+ 551              		.loc 1 167 0
+ 552 0020 012A     		cmp	r2, #1
+ 553 0022 F3D1     		bne	.L51
+ 169:../src/GPIO_program.c **** 		}
+ 554              		.loc 1 169 0
+ 555 0024 0123     		movs	r3, #1
+ 556 0026 03FA01F1 		lsl	r1, r3, r1
+ 557              	.LVL60:
+ 558 002a 164A     		ldr	r2, .L60
+ 559              	.LVL61:
+ 560 002c 1368     		ldr	r3, [r2]
+ 561 002e 23EA0103 		bic	r3, r3, r1
+ 562 0032 1360     		str	r3, [r2]
+ 563 0034 EAE7     		b	.L51
+ 564              	.LVL62:
+ 565              	.L53:
+ 173:../src/GPIO_program.c **** 		{
+ 566              		.loc 1 173 0
+ 567 0036 32B9     		cbnz	r2, .L57
+ 175:../src/GPIO_program.c **** 		}
+ 568              		.loc 1 175 0
+ 569 0038 0123     		movs	r3, #1
+ 570 003a 03FA01F0 		lsl	r0, r3, r1
+ 571              	.LVL63:
+ 572 003e 124C     		ldr	r4, .L60+4
+ 573 0040 2368     		ldr	r3, [r4]
+ 574 0042 0343     		orrs	r3, r3, r0
+ 575 0044 2360     		str	r3, [r4]
+ 576              	.L57:
+ 177:../src/GPIO_program.c **** 		{
+ 577              		.loc 1 177 0
+ 578 0046 012A     		cmp	r2, #1
+ 579 0048 E0D1     		bne	.L51
+ 179:../src/GPIO_program.c **** 		}
+ 580              		.loc 1 179 0
+ 581 004a 0123     		movs	r3, #1
+ 582 004c 03FA01F1 		lsl	r1, r3, r1
+ 583              	.LVL64:
+ 584 0050 0D4A     		ldr	r2, .L60+4
+ 585              	.LVL65:
+ 586 0052 1368     		ldr	r3, [r2]
+ 587 0054 23EA0103 		bic	r3, r3, r1
+ 588 0058 1360     		str	r3, [r2]
+ 589 005a D7E7     		b	.L51
+ 590              	.LVL66:
+ 591              	.L55:
+ 183:../src/GPIO_program.c **** 		{
+ 592              		.loc 1 183 0
+ 593 005c 32B9     		cbnz	r2, .L58
+ 185:../src/GPIO_program.c **** 		}
+ 594              		.loc 1 185 0
+ 595 005e 0123     		movs	r3, #1
+ 596 0060 03FA01F0 		lsl	r0, r3, r1
+ 597              	.LVL67:
+ 598 0064 094C     		ldr	r4, .L60+8
+ 599 0066 2368     		ldr	r3, [r4]
+ 600 0068 0343     		orrs	r3, r3, r0
+ 601 006a 2360     		str	r3, [r4]
+ 602              	.L58:
+ 187:../src/GPIO_program.c **** 		{
+ 603              		.loc 1 187 0
+ 604 006c 012A     		cmp	r2, #1
+ 605 006e CDD1     		bne	.L51
+ 189:../src/GPIO_program.c **** 		}
+ 606              		.loc 1 189 0
+ 607 0070 0123     		movs	r3, #1
+ 608 0072 03FA01F1 		lsl	r1, r3, r1
+ 609              	.LVL68:
+ 610 0076 054A     		ldr	r2, .L60+8
+ 611              	.LVL69:
+ 612 0078 1368     		ldr	r3, [r2]
+ 613 007a 23EA0103 		bic	r3, r3, r1
+ 614 007e 1360     		str	r3, [r2]
+ 615              		.loc 1 194 0
+ 616 0080 C4E7     		b	.L51
+ 617              	.L61:
+ 618 0082 00BF     		.align	2
+ 619              	.L60:
+ 620 0084 18080140 		.word	1073809432
+ 621 0088 180C0140 		.word	1073810456
+ 622 008c 18100140 		.word	1073811480
+ 623              		.cfi_endproc
+ 624              	.LFE5:
+ 626              		.text
+ 627              	.Letext0:
+ 628              		.file 2 "../include/STD_TYPES.h"
+DEFINED SYMBOLS
+                            *ABS*:00000000 GPIO_program.c
+C:\Users\Abdullah\AppData\Local\Temp\ccOcMyPR.s:16     .text.MGPIO_voidWritePortValue:00000000 $t
+C:\Users\Abdullah\AppData\Local\Temp\ccOcMyPR.s:23     .text.MGPIO_voidWritePortValue:00000000 MGPIO_voidWritePortValue
+C:\Users\Abdullah\AppData\Local\Temp\ccOcMyPR.s:60     .text.MGPIO_voidWritePortValue:00000020 $d
+C:\Users\Abdullah\AppData\Local\Temp\ccOcMyPR.s:67     .text.MGPIO_voidSetPinDirection:00000000 $t
+C:\Users\Abdullah\AppData\Local\Temp\ccOcMyPR.s:74     .text.MGPIO_voidSetPinDirection:00000000 MGPIO_voidSetPinDirection
+C:\Users\Abdullah\AppData\Local\Temp\ccOcMyPR.s:233    .text.MGPIO_voidSetPinDirection:000000d0 $d
+C:\Users\Abdullah\AppData\Local\Temp\ccOcMyPR.s:243    .text.MGPIO_voidSetPinValue:00000000 $t
+C:\Users\Abdullah\AppData\Local\Temp\ccOcMyPR.s:250    .text.MGPIO_voidSetPinValue:00000000 MGPIO_voidSetPinValue
+C:\Users\Abdullah\AppData\Local\Temp\ccOcMyPR.s:359    .text.MGPIO_voidSetPinValue:00000080 $d
+C:\Users\Abdullah\AppData\Local\Temp\ccOcMyPR.s:369    .text.MGPIO_voidGetPinValue:00000000 $t
+C:\Users\Abdullah\AppData\Local\Temp\ccOcMyPR.s:376    .text.MGPIO_voidGetPinValue:00000000 MGPIO_voidGetPinValue
+C:\Users\Abdullah\AppData\Local\Temp\ccOcMyPR.s:431    .text.MGPIO_voidGetPinValue:00000034 $d
+C:\Users\Abdullah\AppData\Local\Temp\ccOcMyPR.s:438    .text.MGPIO_voidTogglePin:00000000 $t
+C:\Users\Abdullah\AppData\Local\Temp\ccOcMyPR.s:445    .text.MGPIO_voidTogglePin:00000000 MGPIO_voidTogglePin
+C:\Users\Abdullah\AppData\Local\Temp\ccOcMyPR.s:498    .text.MGPIO_voidTogglePin:0000003c $d
+C:\Users\Abdullah\AppData\Local\Temp\ccOcMyPR.s:505    .text.MGPIO_voidLockPin:00000000 $t
+C:\Users\Abdullah\AppData\Local\Temp\ccOcMyPR.s:512    .text.MGPIO_voidLockPin:00000000 MGPIO_voidLockPin
+C:\Users\Abdullah\AppData\Local\Temp\ccOcMyPR.s:620    .text.MGPIO_voidLockPin:00000084 $d
+                           .group:00000000 wm4.0.c450a18b2a29049e2cbb4137d58ca9b1
+                           .group:00000000 wm4.BIT_MATH.h.8.a629e8b5dbf225be1fcf00c2fe2d9c92
+                           .group:00000000 wm4.GPIO_interface.h.8.76f0652ab09f8e27af1e667c7c50fda7
+                           .group:00000000 wm4.GPIO_private.h.7.613ee54da3c6872f9c57dba43d5298f7
+
+NO UNDEFINED SYMBOLS
